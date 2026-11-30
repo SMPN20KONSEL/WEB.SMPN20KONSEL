@@ -66,7 +66,7 @@
 
   <meta
     property="og:image"
-    content="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/Logo_transparent.png">
+    content="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/logo.png">
 
   <!-- =========================
        TWITTER CARD
@@ -86,7 +86,7 @@
 
   <meta
     name="twitter:image"
-    content="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/Logo_transparent.png">
+    content="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/logo.png">
 
   <!-- =========================
        FAVICON
@@ -95,23 +95,15 @@
   <link
     rel="icon"
     type="image/png"
-    href="image/Logo_transparent.png">
+    href="image/logo.png">
 
   <!-- =========================
        FONT AWESOME
   ========================== -->
 
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
   <!-- =========================
        AOS ANIMATION
   ========================== -->
-
-  <link
-    href="https://unpkg.com/aos@2.3.4/dist/aos.css"
-    rel="stylesheet"/>
 
   <!-- =========================
        CSS
@@ -129,6 +121,17 @@
     rel="stylesheet"
     href="assets/css/kurikulum.css">
 
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
+  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="assets/vendor/motion/motion.min.js" defer></script>
+  <script src="assets/js/motion-system.js" defer></script>
+  <script src="assets/js/site-core.js" defer></script>
 </head>
 
 <body>
@@ -422,7 +425,7 @@ SECTION GURU
         id="fotoKepala"
         src="image/default.png"
         alt="Foto Kepala Kurikulum"
-        onerror="this.src='image/default.png'"
+        onerror="this.onerror=null;this.src='image/default.png'"
       >
 
       <!-- DATA -->
@@ -460,9 +463,6 @@ SECTION GURU
 <!-- JS -->
 <script type="module" src="assets/js/include.js"></script>
 <script type="module" src="assets/js/kurikulum.js"></script>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script src="assets/js/aos-global.js"></script>
-<script type="module" src="assets/js/profil_guru.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <script type="module">

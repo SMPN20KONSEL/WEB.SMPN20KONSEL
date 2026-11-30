@@ -7,14 +7,14 @@
 }
 
 body{
-  font-family:'Segoe UI',sans-serif;
+  font-family:var(--ds-font);
 
   background:
   linear-gradient(
     180deg,
-    #061426 0%,
-    #0b1f3a 50%,
-    #061426 100%
+    var(--ds-navy-900) 0%,
+    var(--ds-navy-800) 50%,
+    var(--ds-navy-900) 100%
   );
 
   color:white;
@@ -90,7 +90,7 @@ body{
 }
 
 .navbar ul li a:hover{
-  color:#60a5fa;
+  color:var(--ds-sky-400);
 }
 
 /* ================= HERO CONTENT ================= */
@@ -169,7 +169,7 @@ body{
 
 .stat-card i{
   font-size:45px;
-  color:#60a5fa;
+  color:var(--ds-sky-400);
   margin-bottom:15px;
 }
 
@@ -233,7 +233,7 @@ body{
 .search-section input:focus{
 
   border:
-  1px solid #3b82f6;
+  1px solid var(--ds-sky-400);
 
   box-shadow:
   0 0 0 4px rgba(37,99,235,.15);
@@ -376,7 +376,7 @@ body{
   background:
   rgba(96,165,250,.15);
 
-  color:#93c5fd;
+  color:var(--ds-sky-400);
 
   font-size:12px;
 
@@ -408,7 +408,7 @@ body{
 
 .guru-card p i{
 
-  color:#60a5fa;
+  color:var(--ds-sky-400);
 
   margin-top:3px;
 
@@ -430,8 +430,8 @@ body{
   background:
   linear-gradient(
     135deg,
-    #2563eb,
-    #1d4ed8
+    var(--ds-blue-600),
+    var(--ds-blue-600)
   );
 
   color:white;
@@ -520,7 +520,7 @@ body{
 
   font-size:35px;
 
-  color:#60a5fa;
+  color:var(--ds-sky-400);
 }
 
 /* ================= SCROLLBAR ================= */
@@ -530,11 +530,11 @@ body{
 }
 
 ::-webkit-scrollbar-track{
-  background:#081b33;
+  background:var(--ds-navy-900);
 }
 
 ::-webkit-scrollbar-thumb{
-  background:#2563eb;
+  background:var(--ds-blue-600);
   border-radius:20px;
 }
 

@@ -7,10 +7,7 @@ import {
 
 /* ================= BASE URL ================= */
 
-const BASE_URL =
-window.location.hostname === "localhost"
-  ? "./"
-  : "/WEB.SMPN20KONSEL/";
+const BASE_URL = "./";
 
 /* ================= TEAM ================= */
 
@@ -60,7 +57,7 @@ onSnapshot(
           <img
             src="${foto}"
             alt="${data.nama || '-'}"
-            onerror="this.src='${BASE_URL}image/default.png'"
+            onerror="this.onerror=null;this.src='${BASE_URL}image/default.png'"
           >
 
           <h3>

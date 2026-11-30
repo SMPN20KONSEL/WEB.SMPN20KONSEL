@@ -8,14 +8,14 @@
 }
 
 body{
-  font-family:'Segoe UI',sans-serif;
+  font-family:var(--ds-font);
 
   background:
   linear-gradient(
     180deg,
-    #061426 0%,
-    #0b1f3a 50%,
-    #061426 100%
+    var(--ds-navy-900) 0%,
+    var(--ds-navy-800) 50%,
+    var(--ds-navy-900) 100%
   );
 
   color:white;
@@ -39,7 +39,7 @@ body{
 
     .hero-content h1{
       font-size:65px;
-      color:#ffd54f;
+      color:var(--ds-gold-300);
       margin-bottom:20px;
     }
 
@@ -55,8 +55,8 @@ body{
     }
 
     .hero-btn a{
-      background:#ffd54f;
-      color:#071426;
+      background:var(--ds-gold-300);
+      color:var(--ds-navy-900);
       padding:15px 35px;
       border-radius:40px;
       font-weight:bold;
@@ -80,7 +80,7 @@ body{
 
     .section-title h2{
       font-size:42px;
-      color:#ffd54f;
+      color:var(--ds-gold-300);
       margin-bottom:15px;
     }
 
@@ -102,7 +102,7 @@ body{
     }
 
     .about-text h3{
-      color:#ffd54f;
+      color:var(--ds-gold-300);
       font-size:34px;
       margin-bottom:20px;
     }
@@ -122,7 +122,7 @@ body{
     }
 
     .card{
-      background:#102846;
+      background:var(--ds-navy-800);
       padding:35px 25px;
       border-radius:25px;
       text-align:center;
@@ -140,7 +140,7 @@ body{
 
     .card i{
       font-size:50px;
-      color:#ffd54f;
+      color:var(--ds-gold-300);
       margin-bottom:20px;
     }
 
@@ -181,7 +181,7 @@ body{
 
   font-weight:800;
 
-  color:#ffd54f;
+  color:var(--ds-gold-300);
 
   margin-bottom:12px;
 
@@ -209,7 +209,7 @@ body{
   background:
   linear-gradient(
     90deg,
-    #ffd54f,
+    var(--ds-gold-300),
     #ffca28
   );
 
@@ -288,7 +288,7 @@ table{
 
   overflow:hidden;
 
-  color:#1e293b;
+  color:var(--ds-navy-800);
 }
 
 /* =========================================================
@@ -311,11 +311,11 @@ table th{
   background:
   linear-gradient(
     180deg,
-    #ffd54f,
+    var(--ds-gold-300),
     #ffca28
   );
 
-  color:#071426;
+  color:var(--ds-navy-900);
 
   padding:18px 14px;
 
@@ -372,7 +372,7 @@ table tbody tr:hover td{
 
   font-weight:800;
 
-  color:#16345c;
+  color:var(--ds-navy-700);
 
   text-transform:uppercase;
 
@@ -388,7 +388,7 @@ table tbody tr:hover td{
 
   font-weight:700;
 
-  color:#0f172a;
+  color:var(--ds-navy-800);
 
   width:130px;
 
@@ -456,7 +456,7 @@ table td{
   linear-gradient(
     135deg,
     #ffe082,
-    #ffd54f
+    var(--ds-gold-300)
   );
 
   color:#3b2f00;
@@ -486,7 +486,7 @@ table td{
 }
 
 .table-container::-webkit-scrollbar-thumb{
-  background:#16345c;
+  background:var(--ds-navy-700);
   border-radius:20px;
 }
 
@@ -501,14 +501,14 @@ table td{
     }
 
     .stat-box{
-      background:#102846;
+      background:var(--ds-navy-800);
       padding:40px;
       border-radius:25px;
       text-align:center;
     }
 
     .stat-box h2{
-      color:#ffd54f;
+      color:var(--ds-gold-300);
       font-size:45px;
       margin-bottom:10px;
     }
@@ -607,7 +607,7 @@ FOTO
 
   flex-shrink:0;
 
-  background:#0f172a;
+  background:var(--ds-navy-800);
 }
 
 .guru-img img{
@@ -672,7 +672,7 @@ SPAN
   background:
   rgba(96,165,250,.15);
 
-  color:#93c5fd;
+  color:var(--ds-sky-400);
 
   font-size:12px;
 
@@ -753,7 +753,7 @@ RESPONSIVE
     }
 
     .download-card{
-      background:#102846;
+      background:var(--ds-navy-800);
       padding:30px;
       border-radius:20px;
       text-align:center;
@@ -766,15 +766,15 @@ RESPONSIVE
 
     .download-card i{
       font-size:50px;
-      color:#ffd54f;
+      color:var(--ds-gold-300);
       margin-bottom:20px;
     }
 
     .download-card a{
       display:inline-block;
       margin-top:18px;
-      background:#ffd54f;
-      color:#071426;
+      background:var(--ds-gold-300);
+      color:var(--ds-navy-900);
       padding:12px 25px;
       border-radius:30px;
       font-weight:bold;
@@ -788,7 +788,7 @@ RESPONSIVE
     }
 
     .faq{
-      background:#102846;
+      background:var(--ds-navy-800);
       margin-bottom:20px;
       border-radius:18px;
       overflow:hidden;
@@ -883,7 +883,7 @@ RESPONSIVE
 
   overflow:hidden;
 
-  background:#0f172a;
+  background:var(--ds-navy-800);
 
   box-shadow:
   0 10px 30px rgba(0,0,0,0.25);
@@ -980,7 +980,7 @@ RESPONSIVE
 ========================================================= */
 
 .contact{
-  background:#16345c;
+  background:var(--ds-navy-700);
 
   padding:55px;
 
@@ -995,7 +995,7 @@ RESPONSIVE
 }
 
 .contact h2{
-  color:#ffd54f;
+  color:var(--ds-gold-300);
 
   font-size:48px;
 
@@ -1022,7 +1022,7 @@ RESPONSIVE
 
   border-radius:50%;
 
-  border:4px solid #ffd54f;
+  border:4px solid var(--ds-gold-300);
 
   background:#0b2240;
 
@@ -1136,4 +1136,13 @@ RESPONSIVE
     padding:25px 18px;
   }
 
+}
+
+/* ===== Perbaikan responsif (mobile) ===== */
+.gallery-full{ overflow-x:clip; }
+
+@media(max-width:768px){
+  .contact{ padding:32px 20px; border-radius:24px; }
+  .contact-body{ flex-direction:column; align-items:center; gap:24px; }
+  .contact-content p{ flex-wrap:wrap; overflow-wrap:anywhere; }
 }

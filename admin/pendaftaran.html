@@ -6,8 +6,7 @@
 
 <title>Admin PPDB</title>
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="../assets/css/admin.css">
 <style>
 
@@ -66,7 +65,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
 .badge{
   display:inline-block;
-  background:#2563eb;
+  background:var(--ds-blue-600);
   color:#fff;
   padding:12px 25px;
   border-radius:999px;
@@ -118,7 +117,7 @@ textarea.edit-input{
 }
 
 .edit-input:focus{
-  border-color:#2563eb;
+  border-color:var(--ds-blue-600);
 }
 
 /* =========================
@@ -150,7 +149,7 @@ textarea.edit-input{
   width:70px;
   height:70px;
   border-radius:50%;
-  background:#2563eb;
+  background:var(--ds-blue-600);
   color:#fff;
   display:flex;
   align-items:center;
@@ -212,7 +211,7 @@ textarea.edit-input{
 }
 
 .date-input:focus{
-  border-color:#2563eb;
+  border-color:var(--ds-blue-600);
 }
 
 /* =========================
@@ -240,7 +239,7 @@ textarea.edit-input{
   height:85px;
   min-width:85px;
   border-radius:50%;
-  background:#2563eb;
+  background:var(--ds-blue-600);
   color:#fff;
   display:flex;
   align-items:center;
@@ -278,7 +277,7 @@ textarea.edit-input{
 }
 
 .btn-edit{
-  background:#2563eb;
+  background:var(--ds-blue-600);
 }
 
 .btn-save{
@@ -302,13 +301,7 @@ textarea.edit-input{
     flex-direction:column;
   }
 
-  .sidebar{
-    width:100%;
-    position:relative;
-    height:auto;
-  }
-
-  .main{
+.main{
     margin-left:0;
   }
 
@@ -346,6 +339,7 @@ body{
 src="../assets/js/auth-guard.js">
 </script>
 
+<link rel="stylesheet" href="../assets/css/fonts.css">
 </head>
 
 <body>

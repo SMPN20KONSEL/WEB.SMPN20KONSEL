@@ -13,14 +13,14 @@ html{
 }
 
 body{
-  font-family:'Segoe UI',sans-serif;
+  font-family:var(--ds-font);
 
   background:
   linear-gradient(
     180deg,
-    #061426 0%,
-    #0b1f3a 50%,
-    #061426 100%
+    var(--ds-navy-900) 0%,
+    var(--ds-navy-800) 50%,
+    var(--ds-navy-900) 100%
   );
 
   color:white;
@@ -144,8 +144,8 @@ body{
   background:
   linear-gradient(
     135deg,
-    #00b4ff,
-    #0077b6
+    var(--ds-sky-400),
+    var(--ds-sky-400)
   );
 
   transition:.35s;
@@ -230,7 +230,7 @@ section::after{
 
   font-size:42px;
 
-  color:#4da3ff;
+  color:var(--ds-sky-400);
 
   margin-bottom:15px;
 }
@@ -252,9 +252,9 @@ section::after{
 
 .breaking-news{
 
-  background:#ffd54f;
+  background:var(--ds-gold-300);
 
-  color:#071426;
+  color:var(--ds-navy-900);
 
   overflow:hidden;
 
@@ -315,7 +315,7 @@ section::after{
 
   background:white;
 
-  color:#071426;
+  color:var(--ds-navy-900);
 }
 
 .search-box i{
@@ -354,7 +354,7 @@ section::after{
 
   border-radius:40px;
 
-  background:#102846;
+  background:var(--ds-navy-800);
 
   color:white;
 
@@ -368,9 +368,9 @@ section::after{
 .filter-btn:hover,
 .filter-btn.active{
 
-  background:#ffd54f;
+  background:var(--ds-gold-300);
 
-  color:#071426;
+  color:var(--ds-navy-900);
 }
 
 /* =========================================================
@@ -456,7 +456,7 @@ section::after{
   top:15px;
   left:15px;
 
-  background:#1e7bff;
+  background:var(--ds-sky-400);
 
   color:white;
 
@@ -510,7 +510,7 @@ section::after{
 
   width:max-content;
 
-  background:#1e7bff;
+  background:var(--ds-sky-400);
 
   color:white;
 
@@ -527,9 +527,9 @@ section::after{
 
 .news-content a:hover{
 
-  background:#ffd54f;
+  background:var(--ds-gold-300);
 
-  color:#071426;
+  color:var(--ds-navy-900);
 }
 
 /* =========================================================
@@ -557,7 +557,7 @@ section::after{
 
   border-radius:50%;
 
-  background:#102846;
+  background:var(--ds-navy-800);
 
   color:white;
 
@@ -569,9 +569,9 @@ section::after{
 .pagination button:hover,
 .pagination button.active{
 
-  background:#ffd54f;
+  background:var(--ds-gold-300);
 
-  color:#071426;
+  color:var(--ds-navy-900);
 }
 
 /* =========================================================
@@ -595,7 +595,7 @@ section::after{
 
 .popular{
 
-  background:#102846;
+  background:var(--ds-navy-800);
 
   padding:30px;
 
@@ -604,7 +604,7 @@ section::after{
 
 .popular h3{
 
-  color:#ffd54f;
+  color:var(--ds-gold-300);
 
   margin-bottom:25px;
 
@@ -716,7 +716,7 @@ section::after{
 
   display:inline-block;
 
-  background:#1e7bff;
+  background:var(--ds-sky-400);
 
   color:white;
 
@@ -733,9 +733,9 @@ section::after{
 
 .gallery-button a:hover{
 
-  background:#ffd54f;
+  background:var(--ds-gold-300);
 
-  color:#071426;
+  color:var(--ds-navy-900);
 }
 
 /* =========================================================

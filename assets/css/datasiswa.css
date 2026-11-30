@@ -2,23 +2,21 @@
    IMPORT FONT
 ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
 /* =========================================================
    ROOT SYSTEM
 ========================================================= */
 
 :root{
-  --bg:#071426;
+  --bg:var(--ds-navy-900);
   --card:rgba(255,255,255,.06);
   --card2:rgba(255,255,255,.08);
   --text:#ffffff;
   --soft:#cbd5e1;
-  --primary:#ffb300;
+  --primary:var(--ds-gold-500);
   --border:rgba(255,255,255,.10);
 
-  --section1:#0b1f38;
-  --section2:#102846;
+  --section1:var(--ds-navy-800);
+  --section2:var(--ds-navy-800);
   --section3:#0d223d;
   --section4:#132f52;
 
@@ -41,8 +39,8 @@ html{
 }
 
 body{
-  font-family:'Poppins',sans-serif;
-  background:#071426;
+  font-family:var(--ds-font);
+  background:var(--ds-navy-900);
   color:white;
   overflow-x:hidden;
   line-height:1.6;
@@ -215,8 +213,8 @@ section::after{
   background:
   linear-gradient(
   135deg,
-  #ff9800,
-  #ffb300
+  var(--ds-gold-500),
+  var(--ds-gold-500)
   );
 
   color:white;
@@ -442,7 +440,7 @@ section::after{
 }
 
 .filter-select option{
-  background:#102846;
+  background:var(--ds-navy-800);
   color:white;
 }
 
@@ -463,7 +461,7 @@ section::after{
 
   font-weight:800;
 
-  color:#ffd54f;
+  color:var(--ds-gold-300);
 
   margin-bottom:10px;
 }

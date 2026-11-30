@@ -12,7 +12,7 @@ import {
 // BASE URL
 // =========================
 
-const BASE_URL = "https://SMPN20KONSEL.github.io/WEB.SMPN20KONSEL/";
+const BASE_URL = "./";
 
 
 // =========================
@@ -194,7 +194,7 @@ openBtn.addEventListener("click", async () => {
 
             <div class="hasil-foto">
               <img src="${fotoSiswa}"
-                onerror="this.src='${BASE_URL}image/default-user.png'">
+                onerror="this.onerror=null;this.src='${BASE_URL}image/default-user.png'">
             </div>
 
             <div class="hasil-info">

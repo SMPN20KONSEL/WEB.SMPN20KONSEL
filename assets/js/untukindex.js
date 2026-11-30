@@ -164,6 +164,8 @@ function loadGaleri(){
 
   for(let i = 1; i <= 20; i++){
 
+    if(i === 4) continue; /* file WA0004 tidak ada */
+
     const number = String(i).padStart(4, "0");
 
     photos.push(`IMG-20250613-WA${number}.jpg`);

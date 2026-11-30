@@ -1,8 +1,9 @@
+@import url("tokens.css");
 /* ================= ROOT ================= */
 :root{
-  --primary:#2563eb;
-  --dark:#0f172a;
-  --sidebar:#081b33;
+  --primary:var(--ds-blue-600);
+  --dark:var(--ds-navy-800);
+  --sidebar:var(--ds-navy-900);
   --bg:#f4f6f9;
   --card:#ffffff;
   --text:#1f2937;
@@ -14,7 +15,7 @@
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family:system-ui, Arial, sans-serif;
+  font-family:var(--ds-font);
 }
 
 /* ================= BODY ================= */
@@ -313,3 +314,36 @@ body{
   }
 
 }
+
+
+/* ===== Responsif admin (terpusat) =====
+   Konten tidak lagi terdorong margin sidebar saat sidebar menjadi off-canvas */
+@media(max-width:768px){
+  body .main{ margin-left:0!important; width:100%!important; max-width:100%; min-width:0; }
+  body .main table{ display:block; overflow-x:auto; max-width:100%; }
+  body .main img{ max-width:100%; height:auto; }
+}
+
+@media(max-width:768px){
+  /* tombol menu tidak menimpa judul header */
+  body .main .topbar, body .main .header, body .main > header{ padding-left:68px!important; }
+  body .main > .content:first-child, body .main > .card:first-child{ margin-top:64px; }
+}
+
+@media(max-width:768px){
+  body main.container{ margin-left:0!important; width:100%!important; padding:76px 14px 20px!important; }
+  body .form-grid{ grid-template-columns:1fr!important; }
+}
+
+@media(max-width:768px){
+  body table{ display:block; overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+  body .login-box{ width:min(360px,calc(100% - 24px))!important; }
+}
+
+@media(max-width:480px){
+  body .admin-box{ min-width:0; gap:8px; }
+  body .admin-box span{ max-width:96px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  body .topbar{ gap:8px; padding-left:68px!important; padding-right:12px!important; }
+}
+
+@media(max-width:480px){ body .topbar{ flex-wrap:wrap; } }

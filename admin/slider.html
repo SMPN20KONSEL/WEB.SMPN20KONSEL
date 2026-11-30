@@ -6,8 +6,7 @@
 
 <title>Struktur Sekolah</title>
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="../assets/css/admin.css">
 <style>
 
@@ -43,7 +42,7 @@ h2{
 #judul{
   width:100%;
   padding:14px 16px;
-  border:2px solid #1e88e5;
+  border:2px solid var(--ds-blue-600);
   border-radius:12px;
   background:#fff;
   font-size:16px;
@@ -56,7 +55,7 @@ h2{
 }
 
 #judul:focus{
-  border-color:#1565c0;
+  border-color:var(--ds-blue-600);
   box-shadow:0 0 10px rgba(30,136,229,.25);
 }
 
@@ -178,13 +177,7 @@ table tr:hover{
     padding:0;
   }
 
-  .sidebar{
-    width:100%;
-    height:auto;
-    position:relative;
-  }
-
-  .main{
+.main{
     margin-left:0;
     padding:15px;
   }
@@ -209,6 +202,7 @@ body{
 <script type="module"
 src="../assets/js/auth-guard.js">
 </script>
+<link rel="stylesheet" href="../assets/css/fonts.css">
 </head>
 
 <body>
@@ -399,10 +393,7 @@ import {
 
 /* ================= BASE URL ================= */
 
-const BASE_URL =
-window.location.hostname === "localhost"
-  ? "../"
-  : "/WEB.SMPN20KONSEL/";
+const BASE_URL = "../";
 
 /* ================= ELEMENT ================= */
 
@@ -493,7 +484,7 @@ guruSelect.addEventListener("change", ()=>{
 
       <img
         src="${BASE_URL}image/guru/${selectedGuru.nip}.jpg"
-        onerror="this.src='${BASE_URL}image/default.png'"
+        onerror="this.onerror=null;this.src='${BASE_URL}image/default.png'"
       >
 
       <h3>${selectedGuru.nama}</h3>
@@ -681,7 +672,7 @@ function renderData(){
 
                 <img
                   src="${BASE_URL}image/guru/${d.nip}.jpg"
-                  onerror="this.src='${BASE_URL}image/default.png'"
+                  onerror="this.onerror=null;this.src='${BASE_URL}image/default.png'"
                 >
 
               </td>

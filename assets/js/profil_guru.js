@@ -142,7 +142,7 @@ async function loadGuru() {
 
 /* ================= SEARCH ================= */
 
-searchInput.addEventListener(
+if (searchInput) searchInput.addEventListener(
   "keyup",
   function () {
 

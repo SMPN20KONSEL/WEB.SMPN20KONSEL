@@ -7,8 +7,7 @@
 
 <title>Pengumuman Sekolah</title>
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="../assets/css/admin.css">
 <style>
 
@@ -94,7 +93,7 @@ textarea{
   background:white;
   border-radius:14px;
   padding:18px;
-  border-left:6px solid #2563eb;
+  border-left:6px solid var(--ds-blue-600);
   box-shadow:0 2px 8px rgba(0,0,0,0.05);
 }
 
@@ -113,7 +112,7 @@ textarea{
   padding:5px 10px;
   border-radius:20px;
   font-size:12px;
-  background:#2563eb;
+  background:var(--ds-blue-600);
   color:white;
 }
 
@@ -140,13 +139,7 @@ textarea{
 @media(max-width:768px){
   body{flex-direction:column;}
 
-  .sidebar{
-    width:100%;
-    height:auto;
-    position:relative;
-  }
-
-  .main{
+.main{
     margin-left:0;
   }
 }
@@ -162,6 +155,7 @@ body{
 src="../assets/js/auth-guard.js">
 </script>
 
+<link rel="stylesheet" href="../assets/css/fonts.css">
 </head>
 
 <body>

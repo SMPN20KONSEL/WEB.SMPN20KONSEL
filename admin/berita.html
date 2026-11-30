@@ -6,8 +6,7 @@
 
 <title>Admin Berita Firebase</title>
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
 
 <link rel="stylesheet" href="../assets/css/admin.css">
 
@@ -19,8 +18,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 }
 
 :root{
-    --primary:#0b2b4d;
-    --secondary:#ff9800;
+    --primary:var(--ds-navy-800);
+    --secondary:var(--ds-gold-500);
     --bg:#f5f7fb;
     --white:#fff;
     --border:#e5e7eb;
@@ -225,6 +224,7 @@ tbody tr:hover{
     }
 }
 </style>
+<link rel="stylesheet" href="../assets/css/fonts.css">
 </head>
 
 <body>
@@ -241,7 +241,7 @@ tbody tr:hover{
         </h1>
 
         <div class="admin-box">
-            <img src="../image/Logo_transparent.png" alt="Logo">
+            <img src="../image/logo.png" alt="Logo">
             <span>Administrator</span>
         </div>
 
@@ -767,5 +767,6 @@ tampilBerita();
 
 </script>
 
+<script type="module" src="../assets/js/auth-guard.js"></script>
 </body>
 </html>

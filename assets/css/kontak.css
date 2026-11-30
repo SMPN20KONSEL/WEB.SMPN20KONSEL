@@ -12,15 +12,15 @@
 ========================================================= */
 body {
   margin: 0;
-  font-family: "Segoe UI", sans-serif;
+  font-family:var(--ds-font);
   color: #333;
   overflow-x: hidden;
 
   background: linear-gradient(
     180deg,
-    #061426 0%,
-    #0b1f3a 50%,
-    #061426 100%
+    var(--ds-navy-900) 0%,
+    var(--ds-navy-800) 50%,
+    var(--ds-navy-900) 100%
   );
 }
 
@@ -39,7 +39,7 @@ body {
 
   background:
     linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
-    url("https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1600&auto=format&fit=crop");
+    url("../../image/SEKOLAH.jpg");
 
   background-size: cover;
   background-position: center;
@@ -52,7 +52,7 @@ body {
 }
 
 .hero-content h1 span {
-  color: #00b4ff;
+  color: var(--ds-sky-400);
 }
 
 .hero-content p {
@@ -103,7 +103,7 @@ body {
 
 .info i {
   margin-right: 10px;
-  color: #0b48ac;
+  color: var(--ds-blue-600);
 }
 
 /* =========================================================
@@ -121,7 +121,7 @@ body {
   text-decoration: none;
   color: #fff;
 
-  background: #0b48ac;
+  background: var(--ds-blue-600);
   border-radius: 8px;
 
   transition: 0.3s;
@@ -157,7 +157,7 @@ textarea {
 button {
   padding: 12px;
 
-  background: #0b48ac;
+  background: var(--ds-blue-600);
   color: #fff;
 
   border: none;

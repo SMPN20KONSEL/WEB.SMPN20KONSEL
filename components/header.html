@@ -4,32 +4,32 @@
   <div class="app-topbar">
 
     <div class="app-topinfo">
-      <i class="fas fa-phone"></i> -
-      &nbsp;&nbsp;
-      <i class="fas fa-envelope"></i>
-      smpn20konsel96@gmail.com
+      <a href="mailto:smpn20konsel96@gmail.com">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        smpn20konsel96@gmail.com
+      </a>
     </div>
 
     <div class="app-social">
 
-      <a href="https://web.facebook.com/profile.php?id=61577266951408">
-        <i class="fab fa-facebook"></i>
+      <a href="https://web.facebook.com/profile.php?id=61577266951408" target="_blank" rel="noopener noreferrer" aria-label="Facebook SMPN 20 Konawe Selatan">
+        <i class="fab fa-facebook" aria-hidden="true"></i>
       </a>
 
-      <a href="https://www.tiktok.com/@smpn20konsel7">
-        <i class="fab fa-tiktok"></i>
+      <a href="https://www.tiktok.com/@smpn20konsel7" target="_blank" rel="noopener noreferrer" aria-label="TikTok SMPN 20 Konawe Selatan">
+        <i class="fab fa-tiktok" aria-hidden="true"></i>
       </a>
 
-      <a href="https://www.instagram.com/smpn20konsel">
-        <i class="fab fa-instagram"></i>
+      <a href="https://www.instagram.com/smpn20konsel" target="_blank" rel="noopener noreferrer" aria-label="Instagram SMPN 20 Konawe Selatan">
+        <i class="fab fa-instagram" aria-hidden="true"></i>
       </a>
 
-      <a href="https://youtube.com/@smpn20konsel">
-        <i class="fab fa-youtube"></i>
+      <a href="https://youtube.com/@smpn20konsel" target="_blank" rel="noopener noreferrer" aria-label="YouTube SMPN 20 Konawe Selatan">
+        <i class="fab fa-youtube" aria-hidden="true"></i>
       </a>
 
-      <a href="https://wa.me/qr/AXZTONE55Z4YK1">
-        <i class="fab fa-whatsapp"></i>
+      <a href="https://wa.me/qr/AXZTONE55Z4YK1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp SMPN 20 Konawe Selatan">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
       </a>
 
     </div>
@@ -37,30 +37,30 @@
   </div>
 
   <!-- ================= NAVBAR ================= -->
-  <nav class="app-nav">
+  <nav class="app-nav" aria-label="Navigasi utama">
 
     <!-- LOGO -->
-    <div class="app-logo">
+    <a href="index.html" class="app-logo" aria-label="SMPN20KONSEL — Beranda">
 
-      <img src="image/logo.png" alt="Logo SMPN20KONSEL">
+      <img src="image/logo.png" alt="Logo SMPN20KONSEL" width="60" height="52">
 
-      <div class="logo-text">
-        <h2>SMPN20KONSEL</h2>
+      <span class="logo-text">
+        <strong>SMPN20KONSEL</strong>
         <small>Tempat menimba ilmu, tumbuh berprestasi</small>
-      </div>
+      </span>
 
-    </div>
+    </a>
 
     <!-- MENU -->
-    <div class="app-menu" id="appMenu">
+    <div class="app-menu" id="appMenu" data-lenis-prevent>
 
       <a href="index.html">Home</a>
 
       <!-- DROPDOWN PROFIL -->
       <div class="app-dropdown">
 
-        <button class="app-dropbtn">
-          Profil <i class="fas fa-chevron-down"></i>
+        <button type="button" class="app-dropbtn" aria-haspopup="true">
+          Profil <i class="fas fa-chevron-down" aria-hidden="true"></i>
         </button>
 
         <div class="app-dropdown-content">
@@ -75,8 +75,8 @@
       <!-- DROPDOWN MANAJEMEN -->
       <div class="app-dropdown">
 
-        <button class="app-dropbtn">
-          Manajemen <i class="fas fa-chevron-down"></i>
+        <button type="button" class="app-dropbtn" aria-haspopup="true">
+          Manajemen <i class="fas fa-chevron-down" aria-hidden="true"></i>
         </button>
 
         <div class="app-dropdown-content">
@@ -95,15 +95,15 @@
       <a href="kontak.html">Kontak</a>
 
       <a href="daftar_spmb.html" class="app-btn">
-        Daftar SPMB <i class="fas fa-arrow-right"></i>
+        Daftar SPMB <i class="fas fa-arrow-right" aria-hidden="true"></i>
       </a>
 
     </div>
 
     <!-- HAMBURGER -->
-    <div class="app-toggle" id="appToggle">
-      <i class="fas fa-bars"></i>
-    </div>
+    <button type="button" class="app-toggle" id="appToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="appMenu">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
 
   </nav>
 

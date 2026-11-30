@@ -1,0 +1,56 @@
+/* TOKEN DESAIN — sumber tunggal (dipakai design-system.css & admin.css) */
+:root{
+  /* Brand — diselaraskan dengan logo (biru, hijau, emas) */
+  --ds-navy-950:#040d1a;
+  --ds-navy-900:#071426;
+  --ds-navy-800:#0b1f3a;
+  --ds-navy-700:#12305a;
+  --ds-blue-700:#083a8f;
+  --ds-blue-600:#0b48ac;
+  --ds-blue-500:#1f6fe0;
+  --ds-sky-400:#4da3ff;
+  --ds-sky-100:#dbeafe;
+  --ds-gold-500:#ffb300;
+  --ds-gold-300:#ffd54f;
+  --ds-green-500:#00b894;
+  --ds-green-600:#00a383;
+  --ds-red-500:#e5484d;
+
+  /* Permukaan & teks */
+  --ds-bg:#f5f7fb;
+  --ds-surface:#ffffff;
+  --ds-surface-2:#eef2f9;
+  --ds-border:#e3e8f2;
+  --ds-text:#172033;
+  --ds-text-soft:#64748b;
+  --ds-text-inverse:#ffffff;
+
+  /* Bentuk */
+  --ds-radius-sm:10px;
+  --ds-radius:16px;
+  --ds-radius-lg:24px;
+  --ds-radius-pill:999px;
+
+  /* Bayangan */
+  --ds-shadow-sm:0 2px 8px rgba(7,20,38,.06);
+  --ds-shadow:0 10px 30px rgba(7,20,38,.09);
+  --ds-shadow-lg:0 24px 60px rgba(7,20,38,.18);
+  --ds-ring:0 0 0 3px rgba(255,179,0,.45);
+
+  /* Gerak */
+  --ds-ease:cubic-bezier(.22,.61,.36,1);
+  --ds-transition:.3s var(--ds-ease);
+
+  /* Tipografi */
+  --ds-font:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --ds-fs-hero:clamp(2rem,4.6vw,3.4rem);
+  --ds-fs-h2:clamp(1.6rem,3.2vw,2.4rem);
+  --ds-fs-lead:clamp(1rem,1.6vw,1.15rem);
+
+  /* Tata letak */
+  --ds-gutter:clamp(16px,5vw,64px);
+  --ds-maxw:1240px;
+  --ds-section-y:clamp(56px,7vw,96px);
+  --header-h:118px;           /* diperbarui otomatis oleh include.js */
+}
+

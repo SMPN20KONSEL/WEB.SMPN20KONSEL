@@ -6,8 +6,7 @@
 
 <title>Admin Guru</title>
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="../assets/css/admin.css">
 <style>
 
@@ -46,7 +45,7 @@ input, select{
 }
 
 input:focus, select:focus{
-  border-color:#2563eb;
+  border-color:var(--ds-blue-600);
 }
 
 /* ================= BUTTON ================= */
@@ -129,13 +128,7 @@ th{
     flex-direction:column;
   }
 
-  .sidebar{
-    width:100%;
-    position:relative;
-    height:auto;
-  }
-
-  .main{
+.main{
     margin-left:0;
   }
 
@@ -156,6 +149,7 @@ body{
 src="../assets/js/auth-guard.js">
 </script>
 
+<link rel="stylesheet" href="../assets/css/fonts.css">
 </head>
 
 <body>
@@ -528,7 +522,7 @@ html += `
 <td>
 <img class="foto"
 src="../image/guru/${g.nip}.jpg"
-onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
+onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
 </td>
 
 <td>${g.nip || "-"}</td>

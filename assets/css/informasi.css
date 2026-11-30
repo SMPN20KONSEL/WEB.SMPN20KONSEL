@@ -2,12 +2,12 @@
    ROOT
 ========================================================= */
 :root{
-  --primary:#0b48ac;
-  --primary-light:#1565c0;
-  --accent:#00b4ff;
+  --primary:var(--ds-blue-600);
+  --primary-light:var(--ds-blue-600);
+  --accent:var(--ds-sky-400);
 
-  --bg-dark:#061426;
-  --bg-dark2:#0b1f3a;
+  --bg-dark:var(--ds-navy-900);
+  --bg-dark2:var(--ds-navy-800);
 
   --white:#ffffff;
   --text-soft:#d9e4f5;
@@ -35,7 +35,7 @@ html{
 }
 
 body{
-  font-family:'Segoe UI',sans-serif;
+  font-family:var(--ds-font);
 
   background:
     linear-gradient(
@@ -151,7 +151,7 @@ section{
 
 .section-title h2{
   font-size:42px;
-  color:#ffd54f;
+  color:var(--ds-gold-300);
   margin-bottom:15px;
 }
 

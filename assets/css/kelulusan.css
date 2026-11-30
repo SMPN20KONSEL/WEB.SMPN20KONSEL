@@ -41,7 +41,7 @@
 
   border-radius:35px;
 
-  background:linear-gradient(135deg,#0b1f38,#081728);
+  background:linear-gradient(135deg,var(--ds-navy-800),#081728);
   border:1px solid rgba(255,255,255,.1);
 
   box-shadow:0 25px 70px rgba(0,0,0,.45);
@@ -326,7 +326,7 @@
   font-size:20px;
   font-weight:700;
   margin-bottom:10px;
-  color:#0f172a;
+  color:var(--ds-navy-800);
 }
 
 .modal-box p{
@@ -343,7 +343,7 @@
   border:none;
   border-radius:10px;
 
-  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  background:linear-gradient(135deg,var(--ds-blue-600),var(--ds-blue-600));
   color:#fff;
 
   font-weight:600;

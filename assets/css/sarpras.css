@@ -2,8 +2,6 @@
    IMPORT FONT
 ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
 /* =========================================================
    RESET
 ========================================================= */
@@ -19,8 +17,8 @@ html{
 }
 
 body{
-  font-family:'Poppins',sans-serif;
-  background:#071426;
+  font-family:var(--ds-font);
+  background:var(--ds-navy-900);
   color:white;
   overflow-x:hidden;
   line-height:1.6;
@@ -185,8 +183,8 @@ section::after{
   background:
   linear-gradient(
     135deg,
-    #ff9800,
-    #ffb300
+    var(--ds-gold-500),
+    var(--ds-gold-500)
   );
 
   color:white;
@@ -222,11 +220,11 @@ section::after{
 ========================================================= */
 
 .about-section{
-  background:#0b1f38;
+  background:var(--ds-navy-800);
 }
 
 .facility-section{
-  background:#102846;
+  background:var(--ds-navy-800);
 }
 
 .slider-section{
@@ -242,7 +240,7 @@ section::after{
 }
 
 .contact-section{
-  background:#102846;
+  background:var(--ds-navy-800);
 }
 
 /* =========================================================
@@ -259,7 +257,7 @@ section::after{
 
 .section-title h2{
   font-size:42px;
-  color:#ffd54f;
+  color:var(--ds-gold-300);
 
   margin-bottom:12px;
 
@@ -303,7 +301,7 @@ section::after{
 .about-text h3{
   font-size:34px;
 
-  color:#ffd54f;
+  color:var(--ds-gold-300);
 
   margin-bottom:20px;
 }
@@ -330,7 +328,7 @@ section::after{
 }
 
 .facility-card{
-  background:#16345c;
+  background:var(--ds-navy-700);
 
   padding:35px 25px;
 
@@ -355,7 +353,7 @@ section::after{
 .facility-card i{
   font-size:52px;
 
-  color:#ffd54f;
+  color:var(--ds-gold-300);
 
   margin-bottom:20px;
 }
@@ -447,7 +445,7 @@ table{
 
   border-collapse:collapse;
 
-  background:#102846;
+  background:var(--ds-navy-800);
 
   overflow:hidden;
 
@@ -455,9 +453,9 @@ table{
 }
 
 table th{
-  background:#ffd54f;
+  background:var(--ds-gold-300);
 
-  color:#081b33;
+  color:var(--ds-navy-900);
 
   padding:18px;
 
@@ -480,7 +478,7 @@ table tr{
 }
 
 table tr:hover{
-  background:#16345c;
+  background:var(--ds-navy-700);
 }
 
 /* =========================================================
@@ -519,7 +517,7 @@ table tr:hover{
 ========================================================= */
 
 .contact{
-  background:#16345c;
+  background:var(--ds-navy-700);
 
   padding:55px;
 
@@ -534,7 +532,7 @@ table tr:hover{
 }
 
 .contact h2{
-  color:#ffd54f;
+  color:var(--ds-gold-300);
 
   font-size:48px;
 
@@ -561,7 +559,7 @@ table tr:hover{
 
   border-radius:50%;
 
-  border:4px solid #ffd54f;
+  border:4px solid var(--ds-gold-300);
 
   background:#0b2240;
 

@@ -1,56 +1,87 @@
 /* =========================================================
-   HEADER & FOOTER  (versi responsive)
-   --header-h diisi otomatis oleh include.js (tinggi header asli)
+   HEADER & FOOTER — komponen bersama seluruh halaman publik
+   Markup: components/header.html & components/footer.html
+   Perilaku: assets/js/include.js (menu, dropdown, state aktif)
+   Animasi : assets/js/motion-system.js (GSAP / Motion)
+   Token   : assets/css/design-system.css (--ds-*)
 ========================================================= */
 
 /* ================= HEADER ================= */
 
 .app-header{
   position:fixed;
-  top:0;
-  left:0;
+  top:0; left:0;
   width:100%;
   z-index:999;
-  font-family:'Poppins',sans-serif;
+  font-family:var(--ds-font,'Poppins',system-ui,sans-serif);
+  transition:transform .45s var(--ds-ease,ease);
+  will-change:transform;
+}
+
+/* Saat discroll: top bar meluncur keluar, navbar tetap menempel di atas */
+.app-header.is-scrolled{
+  transform:translateY(calc(var(--topbar-h,36px) * -1));
 }
 
 /* ================= TOP BAR ================= */
 
 .app-topbar{
-  background:#021427;
-  color:#fff;
+  background:var(--ds-navy-950,#040d1a);
+  color:rgba(255,255,255,.86);
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
-  padding:8px 5%;
-  font-size:14px;
+  gap:12px;
+  padding:0 var(--ds-gutter,5%);
+  min-height:36px;
+  font-size:.8rem;
 }
 
-.app-social{
-  display:flex;
-  gap:12px;
+.app-topinfo a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:inherit;
+  text-decoration:none;
+  transition:color .25s;
 }
+.app-topinfo a:hover{ color:var(--ds-gold-300,#ffd54f); }
+
+.app-social{ display:flex; gap:4px; }
 
 .app-social a{
-  color:#fff;
-  transition:0.3s;
+  width:30px; height:30px;
+  display:grid; place-items:center;
+  color:rgba(255,255,255,.86);
+  border-radius:50%;
+  font-size:.85rem;
+  transition:color .25s,background .25s;
 }
-
 .app-social a:hover{
-  color:#00b894;
+  color:var(--ds-navy-900,#071426);
+  background:var(--ds-gold-300,#ffd54f);
 }
 
 /* ================= NAVBAR ================= */
 
 .app-nav{
-  background:rgba(0,0,0,0.6);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
+  position:relative;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:15px 5%;
+  gap:20px;
+  padding:12px var(--ds-gutter,5%);
+  background:rgba(7,20,38,.72);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  transition:background .35s var(--ds-ease,ease),box-shadow .35s var(--ds-ease,ease),padding .35s var(--ds-ease,ease);
+}
+
+.app-header.is-scrolled .app-nav{
+  background:rgba(7,20,38,.94);
+  box-shadow:0 10px 30px rgba(0,0,0,.28);
+  padding-block:9px;
 }
 
 /* LOGO */
@@ -59,24 +90,28 @@
   align-items:center;
   gap:12px;
   min-width:0;
-}
-
-.app-logo img{
-  width:60px;
-  height:auto;
-  flex-shrink:0;
-}
-
-.logo-text h2{
-  font-size:18px;
   color:#fff;
-  margin:0;
-  line-height:1.2;
+  text-decoration:none;
 }
-
+.app-logo img{
+  width:auto;
+  height:46px;
+  flex-shrink:0;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));
+}
+.logo-text{ display:flex; flex-direction:column; min-width:0; line-height:1.2; }
+.logo-text strong{
+  font-size:1.05rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#fff;
+}
 .logo-text small{
-  font-size:12px;
-  color:#cfd9e6;
+  font-size:.7rem;
+  color:rgba(255,255,255,.72);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
 /* ================= MENU ================= */
@@ -84,341 +119,316 @@
 .app-menu{
   display:flex;
   align-items:center;
-  gap:22px;
+  gap:6px;
 }
 
-.app-menu a,
+.app-menu > a:not(.app-btn),
 .app-dropbtn{
-  color:#fff;
-  text-decoration:none;
-  font-weight:500;
-  background:none;
-  border:none;
-  cursor:pointer;
-  font-size:15px;
-  font-family:inherit;
   position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 14px;
+  color:rgba(255,255,255,.9);
+  background:none;
+  border:0;
+  border-radius:var(--ds-radius-pill,999px);
+  font-family:inherit;
+  font-size:.92rem;
+  font-weight:500;
+  line-height:1;
+  text-decoration:none;
+  cursor:pointer;
+  transition:color .25s,background .25s;
 }
 
-/* hover line */
-.app-menu a::after,
-.app-dropbtn::after{
-  content:'';
+.app-menu > a:not(.app-btn):hover,
+.app-dropbtn:hover,
+.app-dropdown.active > .app-dropbtn{
+  color:#fff;
+  background:rgba(255,255,255,.1);
+}
+
+/* penanda halaman aktif */
+.app-menu > a.is-active,
+.app-dropdown.is-active > .app-dropbtn{
+  color:var(--ds-gold-300,#ffd54f);
+  background:rgba(255,213,79,.12);
+}
+.app-menu > a.is-active::after,
+.app-dropdown.is-active > .app-dropbtn::after{
+  content:"";
   position:absolute;
-  left:0;
-  bottom:-5px;
-  width:0%;
-  height:2px;
-  background:#00b894;
-  transition:0.3s;
+  left:50%; bottom:2px;
+  width:18px; height:3px;
+  margin-left:-9px;
+  border-radius:3px;
+  background:var(--ds-gold-500,#ffb300);
 }
 
-.app-menu a:hover::after,
-.app-dropbtn:hover::after{
-  width:100%;
+.app-dropbtn i{
+  font-size:.65rem;
+  transition:transform .3s var(--ds-ease,ease);
 }
+.app-dropdown.active .app-dropbtn i{ transform:rotate(180deg); }
 
 /* ================= DROPDOWN ================= */
 
-.app-dropdown{
-  position:relative;
-}
+.app-dropdown{ position:relative; }
 
 .app-dropdown-content{
   position:absolute;
-  top:35px;
-  left:0;
+  top:calc(100% + 12px);
+  left:50%;
+  translate:-50% 0;
+  min-width:220px;
+  padding:8px;
   background:#fff;
-  min-width:200px;
-  border-radius:10px;
-  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  border:1px solid var(--ds-border,#e3e8f2);
+  border-radius:var(--ds-radius,16px);
+  box-shadow:var(--ds-shadow-lg,0 24px 60px rgba(7,20,38,.18));
   display:none;
-  overflow:hidden;
 }
+
+/* jembatan hover agar menu tidak menutup saat kursor melewati celah */
+.app-dropdown-content::before{
+  content:"";
+  position:absolute;
+  left:0; right:0; top:-14px; height:14px;
+}
+
+.app-dropdown.active .app-dropdown-content{ display:block; }
 
 .app-dropdown-content a{
   display:block;
-  padding:12px 15px;
-  color:#222;
+  padding:11px 14px;
+  color:var(--ds-text,#172033);
+  font-size:.9rem;
+  font-weight:500;
+  border-radius:var(--ds-radius-sm,10px);
+  text-decoration:none;
+  transition:background .2s,color .2s,padding-left .25s var(--ds-ease,ease);
 }
-
-.app-dropdown-content a::after{
-  display:none;
-}
-
 .app-dropdown-content a:hover{
-  background:#f2fff6;
-  color:#00b894;
+  background:var(--ds-surface-2,#eef2f9);
+  color:var(--ds-blue-600,#0b48ac);
+  padding-left:20px;
+}
+.app-dropdown-content a.is-active{
+  background:rgba(11,72,172,.08);
+  color:var(--ds-blue-600,#0b48ac);
+  font-weight:600;
 }
 
-/* aktif dropdown (JS) */
-.app-dropdown.active .app-dropdown-content{
-  display:block;
-}
-
-/* ================= BUTTON ================= */
-
-.app-btn{
-  background:#00b894;
-  padding:10px 18px;
-  border-radius:25px;
-  color:#fff !important;
-  transition:0.3s;
-}
-
-.app-btn:hover{
-  background:#0984e3;
-}
-
-.app-btn::after{
-  display:none;
+/* CTA */
+.app-menu > .app-btn{
+  margin-left:8px;
+  padding:11px 20px;
+  min-height:0;
+  font-size:.9rem;
 }
 
 /* ================= HAMBURGER ================= */
 
 .app-toggle{
   display:none;
-  font-size:26px;
+  width:46px; height:46px;
+  place-items:center;
+  font-size:1.35rem;
   color:#fff;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;
   cursor:pointer;
-  background:none;
-  border:0;
-  padding:6px 8px;
-  line-height:1;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .25s;
 }
-
-.app-toggle:focus-visible,
-.app-dropbtn:focus-visible,
-.app-menu a:focus-visible{
-  outline:2px solid #00b894;
-  outline-offset:3px;
-}
+.app-toggle:hover{ background:rgba(255,255,255,.16); }
 
 /* ================= FOOTER ================= */
 
 .app-footer{
-  width:100%;
-  background:#0f172a;
-  color:white;
-  padding:20px;
-  border-top:3px solid #2563eb;
-  font-family:Arial, sans-serif;
+  position:relative;
+  background:linear-gradient(180deg,var(--ds-navy-900,#071426),var(--ds-navy-950,#040d1a));
+  color:rgba(255,255,255,.78);
+  font-family:var(--ds-font,'Poppins',system-ui,sans-serif);
+  border-top:4px solid transparent;
+  border-image:linear-gradient(90deg,var(--ds-blue-600,#0b48ac),var(--ds-green-500,#00b894),var(--ds-gold-500,#ffb300)) 1;
 }
 
-.app-footer-wrapper{
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
+.app-footer-main{
+  max-width:var(--ds-maxw,1240px);
+  margin:0 auto;
+  padding:clamp(40px,6vw,64px) var(--ds-gutter,5%) clamp(28px,4vw,40px);
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1.2fr;
+  gap:clamp(24px,4vw,56px);
+}
+
+.app-footer-logo{
+  display:inline-flex;
   align-items:center;
-  flex-wrap:wrap;
-  gap:16px;
-}
-
-/* KIRI & KANAN */
-.app-footer-left,
-.app-footer-right{
-  display:flex;
-  flex-wrap:wrap;
   gap:14px;
-}
-
-/* ICON sosial (hanya yang memakai ikon, bukan semua link) */
-.app-footer-left a,
-.app-footer-right a{
-  width:45px;
-  height:45px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  color:#fff;
   text-decoration:none;
-  font-size:18px;
-  color:white;
-  transition:0.3s ease;
+}
+.app-footer-logo img{ height:48px; width:auto; }
+.app-footer-logo span{ display:flex; flex-direction:column; line-height:1.3; }
+.app-footer-logo strong{ font-size:1.02rem; font-weight:700; }
+.app-footer-logo small{ font-size:.74rem; color:rgba(255,255,255,.62); }
+
+.app-footer-brand p{
+  margin:16px 0 0;
+  max-width:340px;
+  font-size:.88rem;
+  line-height:1.7;
+  color:rgba(255,255,255,.7);
 }
 
-/* FACEBOOK */
-.app-footer a:has(.fa-facebook-f){ background:#1877f2; }
-
-/* TIKTOK */
-.app-footer a:has(.fa-tiktok){ background:#000000; }
-
-/* INSTAGRAM */
-.app-footer a:has(.fa-instagram){
-  background:linear-gradient(
-    45deg,
-    #feda75,
-    #fa7e1e,
-    #d62976,
-    #962fbf,
-    #4f5bd5
-  );
+.app-footer-social{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
 }
-
-/* YOUTUBE */
-.app-footer a:has(.fa-youtube){ background:#ff0000; }
-
-/* WHATSAPP */
-.app-footer a:has(.fa-whatsapp){ background:#25d366; }
-
-/* HOVER */
-.app-footer-left a:hover,
-.app-footer-right a:hover{
-  transform:translateY(-4px) scale(1.08);
-  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+.app-footer-social a{
+  width:42px; height:42px;
+  display:grid; place-items:center;
+  color:#fff;
+  font-size:1rem;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  text-decoration:none;
+  transition:background .25s,border-color .25s,color .25s;
 }
+.app-footer-social a:hover{ border-color:transparent; color:#fff; }
+.app-footer-social a:has(.fa-facebook-f):hover{ background:#1877f2; }
+.app-footer-social a:has(.fa-tiktok):hover{ background:#000; }
+.app-footer-social a:has(.fa-instagram):hover{ background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5); }
+.app-footer-social a:has(.fa-youtube):hover{ background:#f00; }
+.app-footer-social a:has(.fa-whatsapp):hover{ background:#25d366; }
 
-/* TENGAH */
-.app-footer-center{
+.app-footer-col{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.app-footer-col h3{
+  margin:0 0 6px;
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ds-gold-300,#ffd54f);
+}
+.app-footer-col a{
+  color:rgba(255,255,255,.76);
+  font-size:.9rem;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+  transition:color .2s,transform .25s var(--ds-ease,ease);
+}
+.app-footer-col a:hover{ color:#fff; transform:translateX(4px); }
+
+.app-footer-bottom{
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:18px var(--ds-gutter,5%);
   text-align:center;
 }
-
-.app-footer-center p{
-  margin:0;
-  color:#e2e8f0;
-  font-size:15px;
-  line-height:1.6;
-}
+.app-footer-bottom p{ margin:0; font-size:.8rem; color:rgba(255,255,255,.55); }
 
 /* ================= RESPONSIVE ================= */
 
-/* Tablet & HP: menu jadi hamburger */
+@media (max-width:1100px){
+  .app-menu > a:not(.app-btn),.app-dropbtn{ padding:9px 10px; font-size:.88rem; }
+}
+
+/* Tablet & HP: menu menjadi drawer */
 @media (max-width:992px){
 
-  .app-toggle{
-    display:block;
-  }
+  .app-toggle{ display:grid; }
 
   .app-menu{
     position:absolute;
-    top:100%;
-    left:0;
+    top:100%; left:0;
     width:100%;
     display:none;
     flex-direction:column;
     align-items:stretch;
     gap:0;
-    padding:10px 5% 20px;
-    background:#021427;
-    max-height:calc(100vh - var(--header-h, 130px));
-    max-height:calc(100dvh - var(--header-h, 130px));
+    padding:10px var(--ds-gutter,5%) 22px;
+    background:rgba(7,20,38,.98);
+    border-top:1px solid rgba(255,255,255,.08);
+    box-shadow:0 24px 40px rgba(0,0,0,.35);
+    max-height:calc(100vh - var(--header-h,118px));
+    max-height:calc(100dvh - var(--header-h,118px));
     overflow-y:auto;
     -webkit-overflow-scrolling:touch;
     overscroll-behavior:contain;
   }
+  .app-menu.active{ display:flex; }
 
-  .app-menu.active{
-    display:flex;
-  }
-
-  .app-menu > a,
+  .app-menu > a:not(.app-btn),
   .app-dropbtn{
     width:100%;
-    text-align:left;
-    padding:14px 0;
+    justify-content:space-between;
+    padding:15px 4px;
+    font-size:1rem;
+    border-radius:0;
     border-bottom:1px solid rgba(255,255,255,.08);
+    background:none!important;
   }
+  .app-menu > a.is-active::after,
+  .app-dropdown.is-active > .app-dropbtn::after{ display:none; }
 
-  .app-menu a::after,
-  .app-dropbtn::after{
-    display:none;
-  }
-
-  /* Dropdown mengalir di dalam menu, tidak melayang */
-  .app-dropdown{
-    width:100%;
-  }
+  .app-dropdown{ width:100%; }
 
   .app-dropdown-content{
     position:static;
-    background:rgba(255,255,255,.06);
-    box-shadow:none;
-    border-radius:8px;
-    margin:6px 0;
+    translate:none;
     min-width:0;
+    margin:4px 0 8px;
+    padding:4px;
+    background:rgba(255,255,255,.06);
+    border:0;
+    box-shadow:none;
+    border-radius:var(--ds-radius-sm,10px);
+  }
+  .app-dropdown-content::before{ display:none; }
+  .app-dropdown-content a{ color:rgba(255,255,255,.9); padding:13px 14px; }
+  .app-dropdown-content a:hover{ background:rgba(255,255,255,.1); color:var(--ds-gold-300,#ffd54f); padding-left:14px; }
+  .app-dropdown-content a.is-active{ background:rgba(255,213,79,.14); color:var(--ds-gold-300,#ffd54f); }
+
+  .app-menu > .app-btn{
+    margin:18px 0 0;
+    padding:14px 20px;
+    min-height:48px;
   }
 
-  .app-dropdown-content a{
-    color:#fff;
-    padding:12px 16px;
-  }
+  .app-footer-main{ grid-template-columns:1fr 1fr; }
+  .app-footer-brand{ grid-column:1 / -1; }
+}
 
-  .app-dropdown-content a:hover{
-    background:rgba(255,255,255,.1);
-    color:#00b894;
-  }
-
-  .app-menu > a.app-btn{
-    padding:12px 18px;
-    margin-top:14px;
-    text-align:center;
-    border-bottom:0;
-  }
+@media (max-width:768px){
+  .app-nav{ padding-block:10px; }
+  .app-header.is-scrolled .app-nav{ padding-block:8px; }
 }
 
 /* HP */
-@media (max-width:768px){
-
-  .app-footer-wrapper{
-    flex-direction:column;
-    gap:20px;
-  }
-
-  .app-footer-left,
-  .app-footer-right{
-    justify-content:center;
-  }
-}
-
-/* HP kecil */
-@media (max-width:480px){
-
-  .app-topbar{
-    font-size:12px;
-    padding:6px 4%;
-  }
-
-  .app-nav{
-    padding:10px 4%;
-  }
-
-  .app-logo{
-    gap:8px;
-  }
-
-  .app-logo img{
-    width:44px;
-  }
-
-  .logo-text h2{
-    font-size:14px;
-  }
-
-  .logo-text small{
-    font-size:10px;
-  }
-
-  .app-footer{
-    padding:20px 14px;
-  }
-
-  .app-footer-center p{
-    font-size:13px;
-  }
+@media (max-width:540px){
+  .app-topbar{ font-size:.72rem; min-height:32px; }
+  .app-social a{ width:28px; height:28px; }
+  .app-logo{ gap:9px; }
+  .app-logo img{ height:38px; }
+  .logo-text strong{ font-size:.92rem; }
+  .logo-text small{ font-size:.62rem; }
+  .app-footer-main{ grid-template-columns:1fr; }
 }
 
 /* HP sangat kecil */
-@media (max-width:360px){
+@media (max-width:370px){
+  .logo-text small{ display:none; }
+  .app-topinfo a{ font-size:.68rem; }
+  .app-social{ gap:0; }
+}
 
-  .logo-text small{
-    display:none;
-  }
-
-  .app-footer-left a,
-  .app-footer-right a{
-    width:40px;
-    height:40px;
-    font-size:16px;
-  }
+@media (prefers-reduced-motion:reduce){
+  .app-header,.app-nav{ transition:none; }
 }

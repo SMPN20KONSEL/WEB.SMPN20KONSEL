@@ -175,7 +175,7 @@ function renderSiswa(data){
       <div class="siswa-card">
         <div class="siswa-foto-box">
           <img src="${s.foto || fotoDefault}"
-               onerror="this.src='image/siswa/user.png'">
+               onerror="this.onerror=null;this.src='image/siswa/user.png'">
         </div>
 
         <div class="siswa-content">
@@ -233,7 +233,7 @@ function renderAlumni(data){
       <div class="siswa-card">
         <div class="siswa-foto-box">
           <img src="${a.foto || fotoDefault}"
-               onerror="this.src='image/siswa/user.png'">
+               onerror="this.onerror=null;this.src='image/siswa/user.png'">
         </div>
 
         <div class="siswa-content">

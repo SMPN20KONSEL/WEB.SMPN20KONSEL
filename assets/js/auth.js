@@ -1,28 +1,4 @@
-function login(){
-
-  let user =
-  document.getElementById("user").value;
-
-  let pass =
-  document.getElementById("pass").value;
-
-  if(user === "admin" &&
-     pass === "1234"){
-
-    // simpan status login
-    localStorage.setItem(
-      "isLogin",
-      "true"
-    );
-
-    // masuk dashboard
-    window.location.href =
-    "admin/dashboard.html";
-
-  }else{
-
-    alert("Login gagal");
-
-  }
-
-}
+/* DIHENTIKAN (deprecated)
+   Berkas ini dulu berisi login hardcoded (user/password di kode klien) dan tidak
+   dipakai halaman mana pun. Login admin memakai Firebase Authentication
+   (lihat admin/login.html dan assets/js/auth-guard.js). Dikosongkan demi keamanan. */

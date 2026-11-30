@@ -425,6 +425,7 @@ function loadGaleri(){
   /* FOTO OTOMATIS */
 
   for(let i = 1; i <= 84; i++){
+    if(i === 4) continue; /* file WA0004 tidak ada */
 
     const number =
     String(i).padStart(

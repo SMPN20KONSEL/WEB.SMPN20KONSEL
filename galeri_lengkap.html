@@ -12,16 +12,21 @@
   <title>Galeri Lengkap</title>
 
   <!-- FONT AWESOME -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-  />
-<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
   <!-- CSS -->
   <link rel="stylesheet" href="assets/css/global.css">
   <link rel="stylesheet" href="assets/css/header-footer.css">
   <link rel="stylesheet" href="assets/css/galeri_lengkap.css">
 
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="assets/vendor/motion/motion.min.js" defer></script>
+  <script src="assets/js/motion-system.js" defer></script>
+  <script src="assets/js/site-core.js" defer></script>
 </head>
 
 <body>
@@ -51,8 +56,6 @@
   type="module"
   src="assets/js/include.js">
 </script>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script src="assets/js/aos-global.js"></script>
 <!-- MENU MOBILE -->
 <script>
 document.addEventListener(
@@ -118,6 +121,7 @@ const photos = [
    WA0001 s/d WA0084
 */
 for (let i = 1; i <= 84; i++) {
+  if (i === 4) continue; /* file WA0004 tidak ada */
 
   const number =
   String(i).padStart(4, "0");

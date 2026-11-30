@@ -6,12 +6,9 @@
 
 <title>Detail Berita Sekolah</title>
   <!-- FONT AWESOME -->
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
   <!-- CSS GLOBAL --><!-- CSS -->
-<link rel="stylesheet" href="../assets/css/global.css">
-<link rel="stylesheet" href="../assets/css/header-footer.css">
+<link rel="stylesheet" href="assets/css/global.css">
+<link rel="stylesheet" href="assets/css/header-footer.css">
 <style>
 
 /* ================= GLOBAL ================= */
@@ -44,7 +41,7 @@ body{
 .hero-text{
   width:45%;
   z-index:2;
-  color:#0b2b4d;
+  color:var(--ds-navy-800);
   text-shadow:0 2px 10px rgba(0,0,0,.1);
 }
 
@@ -126,7 +123,7 @@ body{
 .article h3{
   font-size:40px;
   margin-bottom:20px;
-  color:#0b2b4d;
+  color:var(--ds-navy-800);
 }
 
 .article-meta{
@@ -180,7 +177,7 @@ body{
 .search-box button{
   width:60px;
   border:none;
-  background:#ff9800;
+  background:var(--ds-gold-500);
   color:#fff;
   font-size:20px;
   cursor:pointer;
@@ -286,7 +283,7 @@ body{
 .comment-box h3{
   font-size:40px;
   margin-bottom:15px;
-  color:#0b2b4d;
+  color:var(--ds-navy-800);
 }
 
 .comment-box p{
@@ -329,7 +326,7 @@ body{
 
 .btn{
   padding:14px 30px;
-  background:#ff9800;
+  background:var(--ds-gold-500);
   color:#fff;
   border:none;
   font-size:18px;
@@ -351,7 +348,7 @@ body{
 
 .komentar-item h5{
   font-size:18px;
-  color:#0b2b4d;
+  color:var(--ds-navy-800);
   margin-bottom:5px;
 }
 
@@ -545,6 +542,18 @@ body{
 }
 
 </style>
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <style>.hero-image{overflow:hidden}@media(max-width:900px){.content{flex-direction:column}.content>*{min-width:0;max-width:100%}.content .sidebar{width:100%;flex:none}}</style>
+<link rel="stylesheet" href="assets/css/design-system.css" />
+  <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
+  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="assets/vendor/motion/motion.min.js" defer></script>
+  <script src="assets/js/motion-system.js" defer></script>
+  <script src="assets/js/site-core.js" defer></script>
 </head>
 <body>
 
@@ -568,7 +577,7 @@ body{
       <div class="circle1"></div>
       <div class="circle2"></div>
 
-      <img src="../image/pramuka1.jpg">
+      <img src="image/pramuka1.jpg">
 
       <div class="square"></div>
       <div class="dot"></div>
@@ -597,7 +606,7 @@ body{
 
     <p>“Melalui Pramuka, siswa belajar menjadi pribadi yang disiplin, mandiri, bertanggung jawab, dan mampu bekerja sama dengan baik. Nilai-nilai ini sangat penting dalam kehidupan sehari-hari,” ujarnya.</p>
 
-    <img src="../image/pramuka.jpg">
+    <img src="image/pramuka.jpg">
 
     <p>Selain latihan rutin di sekolah, anggota Pramuka juga sering mengikuti berbagai kegiatan seperti perkemahan, bakti sosial, lomba kepramukaan, dan kegiatan peduli lingkungan.</p>
 
@@ -659,7 +668,7 @@ body{
     <h4>Popular Post</h4>
 
     <div class="popular-post">
-      <img src="../image/prestasi_siswa.jpg">
+      <img src="image/prestasi_siswa.jpg">
       <div>
         <h5>Prestasi Siswa dalam Kegiatan Sekolah</h5>
         <span>May 27, 2026</span>
@@ -667,7 +676,7 @@ body{
     </div>
 
     <div class="popular-post">
-      <img src="../image/ujian_cbt.jpg">
+      <img src="image/ujian_cbt.jpg">
       <div>
         <h5>Pelaksanaan Ujian CBT SMPN 20 Konawe Selatan</h5>
         <span>May 27, 2026</span>
@@ -680,10 +689,10 @@ body{
 
 <div id="footer"></div>
 
-<script type="module" src="../assets/js/include.js"></script>
+<script type="module" src="assets/js/include.js"></script>
 <script type="module">
 
-import { db } from "../assets/js/firebase.js";
+import { db } from "./assets/js/firebase.js";
 
 import {
   getFirestore,
@@ -691,7 +700,7 @@ import {
   doc,
   setDoc,
   getDocs
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
 
 
 /* =========================
@@ -781,7 +790,5 @@ async function tampilKomentar(){
 tampilKomentar();
 
 </script>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script src="assets/js/aos-global.js"></script>
 </body>
 </html>

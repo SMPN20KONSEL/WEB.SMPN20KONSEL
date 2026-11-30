@@ -9,10 +9,7 @@ import {
    BASE URL
 ========================= */
 
-const BASE_URL =
-window.location.hostname === "localhost"
-  ? "./"
-  : "/WEB.SMPN20KONSEL/";
+const BASE_URL = "./";
 
 /* =========================
    DATA WAKASEK KURIKULUM
@@ -43,7 +40,7 @@ onSnapshot(docRef, (docSnap) => {
     fotoKepala.src =
     `${BASE_URL}image/guru/${data.nip}.jpg`;
 
-    fotoKepala.onerror = () => {
+    fotoKepala.onerror = () => { fotoKepala.onerror = null;
 
       fotoKepala.src =
       `${BASE_URL}image/default.png`;

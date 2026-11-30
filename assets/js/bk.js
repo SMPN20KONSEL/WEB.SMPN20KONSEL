@@ -10,10 +10,7 @@ from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
 BASE URL
 ========================= */
 
-const BASE_URL =
-window.location.hostname === "localhost"
-? "./"
-: "/WEB.SMPN20KONSEL/";
+const BASE_URL = "./";
 
 /* =========================
 DATA BIMBINGAN KONSELOR
@@ -44,7 +41,7 @@ onSnapshot(docRef, (docSnap) => {
     fotoKepala.src =
     `${BASE_URL}image/guru/${data.nip}.jpg`;
 
-    fotoKepala.onerror = () => {
+    fotoKepala.onerror = () => { fotoKepala.onerror = null;
 
       fotoKepala.src =
       `${BASE_URL}image/default.png`;

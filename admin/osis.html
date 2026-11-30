@@ -6,8 +6,7 @@
 
 <title>Data OSIS - SMPN 20 Konawe Selatan</title>
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="../assets/css/admin.css">
 <style>
 
@@ -192,7 +191,7 @@ tr:hover{
 /* ================= BADGE ================= */
 .badge{
   background:#dbeafe;
-  color:#1d4ed8;
+  color:var(--ds-blue-600);
   padding:6px 12px;
   border-radius:20px;
   font-size:12px;
@@ -206,13 +205,7 @@ tr:hover{
     flex-direction:column;
   }
 
-  .sidebar{
-    position:relative;
-    width:100%;
-    height:auto;
-  }
-
-  .main{
+.main{
     margin-left:0;
   }
 
@@ -233,6 +226,7 @@ body{
 src="../assets/js/auth-guard.js">
 </script>
 
+<link rel="stylesheet" href="../assets/css/fonts.css">
 </head>
 
 <body>
@@ -249,7 +243,7 @@ src="../assets/js/auth-guard.js">
     <h1>Data Pengurus OSIS</h1>
 
     <div class="admin-box">
-      <img src="../image/user.png">
+      <img src="../image/guru/user.png">
       <span>Administrator</span>
     </div>
 

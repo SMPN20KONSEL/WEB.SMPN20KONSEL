@@ -63,7 +63,7 @@ async function loadAlumni(){
       <td>
         <img class="foto"
         src="${FOTO}${a.nis}.jpg"
-        onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
+        onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
       </td>
 
       <td>${a.nis || "-"}</td>

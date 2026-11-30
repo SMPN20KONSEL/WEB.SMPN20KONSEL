@@ -7,9 +7,9 @@
 }
 
 body{
-  font-family:'Segoe UI',sans-serif;
+  font-family:var(--ds-font);
 
-  background:#071426;
+  background:var(--ds-navy-900);
 
   color:white;
 
@@ -103,8 +103,8 @@ body{
   background:
   linear-gradient(
     135deg,
-    #ff9800,
-    #ffb300
+    var(--ds-gold-500),
+    var(--ds-gold-500)
   );
 
   color:white;
@@ -201,7 +201,7 @@ section::after{
   background:
   linear-gradient(
     135deg,
-    #0f172a,
+    var(--ds-navy-800),
     #132238
   );
 }
@@ -269,7 +269,7 @@ section::after{
 
   font-size:40px;
 
-  color:#4da3ff;
+  color:var(--ds-sky-400);
 
   margin-bottom:15px;
 }
@@ -310,7 +310,7 @@ section::after{
 
   margin-bottom:20px;
 
-  color:#4da3ff;
+  color:var(--ds-sky-400);
 }
 
 .about-text p{
@@ -336,7 +336,7 @@ section::after{
 
 .card{
 
-  background:#0f223d;
+  background:var(--ds-navy-800);
 
   padding:30px;
 
@@ -362,7 +362,7 @@ section::after{
 
   font-size:45px;
 
-  color:#4da3ff;
+  color:var(--ds-sky-400);
 
   margin-bottom:20px;
 }
@@ -428,7 +428,7 @@ section::after{
 
 .news-card{
 
-  background:#0f223d;
+  background:var(--ds-navy-800);
 
   border-radius:20px;
 
@@ -466,7 +466,7 @@ section::after{
 
   margin-bottom:15px;
 
-  color:#4da3ff;
+  color:var(--ds-sky-400);
 }
 
 .news-content p{
@@ -482,7 +482,7 @@ section::after{
 
   margin-top:15px;
 
-  color:#4da3ff;
+  color:var(--ds-sky-400);
 
   font-weight:bold;
 
@@ -506,7 +506,7 @@ section::after{
 
   width:350px;
 
-  background:#0f223d;
+  background:var(--ds-navy-800);
 
   border-radius:25px;
 
@@ -562,7 +562,7 @@ section::after{
 
 .team-card p{
 
-  color:#4da3ff;
+  color:var(--ds-sky-400);
 
   font-size:20px;
 
@@ -575,8 +575,8 @@ section::after{
   background:
   linear-gradient(
     135deg,
-    #0d47a1,
-    #1565c0
+    var(--ds-blue-600),
+    var(--ds-blue-600)
   );
 
   box-shadow:

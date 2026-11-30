@@ -7,9 +7,6 @@
 <title>Video Lengkap - SMPN 20 Konawe Selatan</title>
 
 <!-- FONT AWESOME -->
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
 <style>
 
 /* =========================================================
@@ -18,14 +15,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 
 body{
   margin:0;
-  font-family:'Segoe UI',sans-serif;
+  font-family:var(--ds-font);
 
   background:
   linear-gradient(
     180deg,
-    #081b33 0%,
+    var(--ds-navy-900) 0%,
     #0d2342 50%,
-    #081b33 100%
+    var(--ds-navy-900) 100%
   );
 
   color:white;
@@ -54,7 +51,7 @@ body{
 }
 
 .hero h1 i{
-  color:#60a5fa;
+  color:var(--ds-sky-400);
 }
 
 .hero p{
@@ -80,8 +77,8 @@ body{
   background:
   linear-gradient(
     90deg,
-    #3b82f6,
-    #60a5fa
+    var(--ds-sky-400),
+    var(--ds-sky-400)
   );
 
   display:block;
@@ -184,7 +181,7 @@ body{
 
   font-size:40px;
 
-  color:#60a5fa;
+  color:var(--ds-sky-400);
 
   margin-bottom:15px;
 }
@@ -331,7 +328,7 @@ body{
   background:
   rgba(59,130,246,.2);
 
-  color:#93c5fd;
+  color:var(--ds-sky-400);
 
   font-size:13px;
 
@@ -363,11 +360,11 @@ body{
 }
 
 ::-webkit-scrollbar-track{
-  background:#081b33;
+  background:var(--ds-navy-900);
 }
 
 ::-webkit-scrollbar-thumb{
-  background:#2563eb;
+  background:var(--ds-blue-600);
   border-radius:20px;
 }
 
@@ -376,7 +373,7 @@ body{
 ========================================================= */
 
 ::selection{
-  background:#2563eb;
+  background:var(--ds-blue-600);
   color:white;
 }
 
@@ -593,6 +590,17 @@ body{
   <link rel="stylesheet" href="assets/css/global.css">
   <link rel="stylesheet" href="assets/css/header-footer.css">
 
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
+  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="assets/vendor/motion/motion.min.js" defer></script>
+  <script src="assets/js/motion-system.js" defer></script>
+  <script src="assets/js/site-core.js" defer></script>
 </head>
 <body>
 
@@ -802,7 +810,5 @@ body{
 
 <!-- JS -->
 <script type="module" src="assets/js/include.js"></script>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script src="assets/js/aos-global.js"></script>
 </body>
 </html>

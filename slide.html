@@ -248,7 +248,7 @@ th,td{white-space:normal}
 <div class="cover" id="cover">
   <div class="cbg"><img src="image/upacara.jpg" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/upacara.jpg'}else{this.remove()}"></div>
   <div>
-    <img src="image/Logo_transparent.png" alt="Logo SMP Negeri 20 Konawe Selatan" onerror="this.style.display='none'">
+    <img src="image/logo.png" alt="Logo SMP Negeri 20 Konawe Selatan" onerror="this.style.display='none'">
     <h1>SMP Negeri 20<br>Konawe Selatan</h1>
     <p>Profil sekolah tahun pelajaran 2026/2027 lengkap dengan penjelasan suara. Musik latar akan menyala otomatis. Aktifkan suara perangkat Anda, lalu tekan tombol di bawah.</p>
     <button class="start" id="start">▶ Mulai</button>
@@ -288,7 +288,7 @@ const isMobile = () => window.matchMedia(MOBILE_Q).matches;
 
 /* ===== FOTO GALERI ===== */
 const GAL_NAMES = ['Gambar 1.jpg','Gambar 2.jpg','Gambar 3.jpg','Gambar 4.jpg','Gambar 5.jpg','IMG-20250510-WA0005.jpg','IMG-20250510-WA0006.jpg','IMG-20250510-WA0007.jpg','IMG-20250528-WA0005.jpg','IMG-20250529-WA0002.jpg','IMG-20250529-WA0004.jpg','IMG-20250529-WA0005.jpg','IMG-20250529-WA0006.jpg'];
-for (let i = 1; i <= 84; i++) GAL_NAMES.push(`IMG-20250613-WA${String(i).padStart(4, '0')}.jpg`);
+for (let i = 1; i <= 84; i++) if (i !== 4) GAL_NAMES.push(`IMG-20250613-WA${String(i).padStart(4, '0')}.jpg`);
 const BASE_IMGS = ['image/1.jpg','image/upacara.jpg','image/pramuka.jpg','image/laboratorium.jpeg','image/guru.jpeg','image/Profil SMP.jpg','image/sarpas/sarpas.jpeg','image/sarpas/sarpas2.jpeg','image/OSIS/1.jpeg','image/kesiswaan/1.jpg'];
 let galPool = [];
 /* probe: cek gambar ada; batas waktu 9 detik agar jaringan lambat tidak menggantung */
@@ -336,7 +336,7 @@ function baseSlides(){
        <polygon class="dia2" points="500,22 755,108 945,280 755,452 500,538 245,452 55,280 245,108" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
      </svg>
      <div class="optx">
-       <img class="oplogo" src="image/Logo_transparent.png" alt="" onerror="this.style.display='none'">
+       <img class="oplogo" src="image/logo.png" alt="" onerror="this.style.display='none'">
        <div class="t1">Profil</div>
        <div class="tmid">
          <i class="ln l" style="left:23%;width:8%;top:0;background:#e8e8e8"></i>
@@ -610,7 +610,7 @@ function speakLine(text, token, done, retry){
 
 /* ===== MUSIK LATAR (file lokal assets/audio/latar.MP3) ===== */
 const Music = (() => {
-  const SRC = ['assets/audio/latar.MP3', 'assets/audio/latar.mp3', SITE + 'assets/audio/latar.MP3', SITE + 'assets/audio/latar.mp3'];
+  const SRC = ['assets/audio/latar.mp3', SITE + 'assets/audio/latar.mp3'];
   const BASE = 0.4;
   let au = null, si = 0, started = false, enabled = false, susp = false, ducked = 1, retryT = null, volOK = true;
   /* iPhone/iPad mengabaikan pengaturan volume; di sana musik dijeda saat narasi */

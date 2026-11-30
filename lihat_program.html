@@ -8,18 +8,14 @@
 <title>Lihat Program OSIS</title>
 
 <!-- FONT AWESOME -->
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
   <link rel="stylesheet" href="assets/css/global.css">
     <link rel="stylesheet" href="assets/css/header-footer.css">
 
 <!-- AOS -->
-<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
 <style>
 
 body{
-  background:#071426;
+  background:var(--ds-navy-900);
   color:white;
   overflow-x:hidden;
 }
@@ -53,7 +49,7 @@ body{
 }
 
 .hero-content h1 span{
-  color:#00b4ff;
+  color:var(--ds-sky-400);
 }
 
 .hero-content p{
@@ -112,7 +108,7 @@ section{
 
 .filter-btn:hover,
 .filter-btn.active{
-  background:linear-gradient(135deg,#00b4ff,#0077b6);
+  background:linear-gradient(135deg,var(--ds-sky-400),var(--ds-sky-400));
 }
 
 /* =========================
@@ -138,7 +134,7 @@ section{
 
 .program-card:hover{
   transform:translateY(-10px);
-  border-color:#00b4ff;
+  border-color:var(--ds-sky-400);
 }
 
 .program-image{
@@ -165,7 +161,7 @@ section{
   display:inline-block;
   padding:8px 18px;
   border-radius:30px;
-  background:#00b4ff;
+  background:var(--ds-sky-400);
   font-size:13px;
   margin-bottom:18px;
 }
@@ -190,7 +186,7 @@ section{
 }
 
 .program-info span{
-  color:#00b4ff;
+  color:var(--ds-sky-400);
   font-size:14px;
 }
 
@@ -200,7 +196,7 @@ section{
   border:none;
   border-radius:18px;
 
-  background:linear-gradient(135deg,#00b4ff,#0077b6);
+  background:linear-gradient(135deg,var(--ds-sky-400),var(--ds-sky-400));
 
   color:white;
   font-weight:bold;
@@ -233,7 +229,7 @@ section{
 
 .stat-card h1{
   font-size:60px;
-  color:#00b4ff;
+  color:var(--ds-sky-400);
   margin-bottom:10px;
 }
 /* =========================
@@ -259,7 +255,7 @@ section{
 
     width:100%;
 
-    background:#071426;
+    background:var(--ds-navy-900);
 
     flex-direction:column;
 
@@ -317,6 +313,17 @@ section{
   transform:scale(.97);
 }
 </style>
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
+  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="assets/vendor/motion/motion.min.js" defer></script>
+  <script src="assets/js/motion-system.js" defer></script>
+  <script src="assets/js/site-core.js" defer></script>
 </head>
 <body>
 
@@ -621,8 +628,6 @@ Data kegiatan dan partisipasi siswa sekolah.
   type="module"
   src="assets/js/include.js"></script>
 <!-- AOS -->
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script src="assets/js/aos-global.js"></script>
 <script>
 
 AOS.init({
@@ -689,11 +694,11 @@ document.querySelector(".nav-toggle");
 const navLinks =
 document.querySelector(".nav-links");
 
-toggle.addEventListener("click",()=>{
-
-  navLinks.classList.toggle("show");
-
-});
+if(toggle && navLinks){
+  toggle.addEventListener("click",()=>{
+    navLinks.classList.toggle("show");
+  });
+}
 
 </script>
 </body>

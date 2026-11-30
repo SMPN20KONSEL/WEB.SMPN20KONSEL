@@ -76,7 +76,7 @@
 <meta
   id="ogImage"
   property="og:image"
-  content="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/Logo_transparent.png"
+  content="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/logo.png"
 >
 
 <meta
@@ -108,7 +108,7 @@
 <meta
   id="twitterImage"
   name="twitter:image"
-  content="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/Logo_transparent.png"
+  content="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/logo.png"
 >
 
 <!-- =====================================================
@@ -134,11 +134,11 @@
     "name": "SMP Negeri 20 Konawe Selatan",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/Logo_transparent.png"
+      "url": "https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/logo.png"
     }
   },
   "image": [
-    "https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/Logo_transparent.png"
+    "https://smpn20konsel.github.io/WEB.SMPN20KONSEL/image/logo.png"
   ]
 }
 </script>
@@ -150,17 +150,12 @@
 <link
   rel="icon"
   type="image/png"
-  href="image/Logo_transparent.png"
+  href="image/logo.png"
 >
 
 <!-- =====================================================
      FONT AWESOME
 ===================================================== -->
-
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
->
 
 <!-- =====================================================
      CSS
@@ -181,6 +176,17 @@
   href="assets/css/detail_berrita.css"
 >
 
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
+  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis/lenis.min.js" defer></script>
+  <script src="assets/vendor/motion/motion.min.js" defer></script>
+  <script src="assets/js/motion-system.js" defer></script>
+  <script src="assets/js/site-core.js" defer></script>
 </head>
 
 <body>
@@ -224,7 +230,7 @@
 
       <img
         id="gambarBerita"
-        src="image/Logo_transparent.png"
+        src="image/logo.png"
         alt="Berita SMP Negeri 20 Konawe Selatan"
       >
 
@@ -503,7 +509,8 @@ if(!id){
 
   `;
 
-  throw new Error("ID berita tidak ditemukan");
+  /* hentikan modul dengan tenang (tanpa error di Console) */
+  await new Promise(() => {});
 
 }
 
@@ -684,7 +691,7 @@ function updateSEO(data){
 
   const gambar =
     data.gambar1 ||
-    `${BASE_URL}image/Logo_transparent.png`;
+    `${BASE_URL}image/logo.png`;
 
   const url =
     `${BASE_URL}detail-berita.html?id=${encodeURIComponent(id)}`;
@@ -859,7 +866,7 @@ function updateSEO(data){
           "ImageObject",
 
         "url":
-          `${BASE_URL}image/Logo_transparent.png`
+          `${BASE_URL}image/logo.png`
 
       }
 
@@ -1019,7 +1026,7 @@ function tampilBerita(data){
 
 
   const gambarDefault =
-    "image/Logo_transparent.png";
+    "image/logo.png";
 
 
   gambarHero.src =
@@ -1540,10 +1547,10 @@ async function loadPopularPost(){
         >
 
           <img
-            src="${escapeHtml(item.gambar1 || "image/Logo_transparent.png")}"
+            src="${escapeHtml(item.gambar1 || "image/logo.png")}"
             alt="${escapeHtml(item.judul || "Berita sekolah")}"
             loading="lazy"
-            onerror="this.src='image/Logo_transparent.png'"
+            onerror="this.src='image/logo.png'"
           >
 
           <div>

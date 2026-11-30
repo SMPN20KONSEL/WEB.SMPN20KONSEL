@@ -4,12 +4,12 @@
 
 :root {
 
-  --primary: #2563eb;
-  --secondary: #0ea5e9;
-  --accent: #f59e0b;
+  --primary: var(--ds-blue-600);
+  --secondary: var(--ds-sky-400);
+  --accent: var(--ds-gold-500);
 
-  --dark: #020617;
-  --dark-soft: #0f172a;
+  --dark: var(--ds-navy-950);
+  --dark-soft: var(--ds-navy-800);
 
   --white: #ffffff;
 
@@ -44,12 +44,12 @@ html{
 
 body{
 
-  font-family:'Poppins',sans-serif;
+  font-family:var(--ds-font);
 
   background:
   radial-gradient(circle at top,
-  #0f172a,
-  #020617 60%);
+  var(--ds-navy-800),
+  var(--ds-navy-950) 60%);
 
   color:var(--text);
 
@@ -68,7 +68,7 @@ body{
 }
 
 ::-webkit-scrollbar-track{
-  background:#020617;
+  background:var(--ds-navy-950);
 }
 
 ::-webkit-scrollbar-thumb{

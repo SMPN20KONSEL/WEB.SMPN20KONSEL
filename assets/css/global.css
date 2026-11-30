@@ -1,14 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
 /* =========================
    ROOT VARIABLE
 ========================= */
 
 :root{
-  --primary:#00b894;
-  --secondary:#0984e3;
+  --primary:var(--ds-green-500);
+  --secondary:var(--ds-sky-400);
 
-  --dark:#021427;
+  --dark:var(--ds-navy-900);
   --dark2:#06203d;
 
   --light:#ffffff;
@@ -43,7 +41,7 @@ html{
 }
 
 body{
-  font-family:'Poppins',sans-serif;
+  font-family:var(--ds-font);
   background:var(--gray);
   color:var(--text);
   overflow-x:hidden;
@@ -76,13 +74,13 @@ button{
   border:none;
   outline:none;
   cursor:pointer;
-  font-family:'Poppins',sans-serif;
+  font-family:var(--ds-font);
 }
 
 input,
 textarea,
 select{
-  font-family:'Poppins',sans-serif;
+  font-family:var(--ds-font);
   outline:none;
   border:none;
   width:100%;
@@ -260,7 +258,7 @@ header{
 ========================= */
 
 .top-bar{
-  background:#021427;
+  background:var(--ds-navy-900);
   color:white;
   padding:10px 5%;
   display:flex;

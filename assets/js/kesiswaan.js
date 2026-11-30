@@ -240,10 +240,7 @@ loadBidangKerja();
    DATA WAKASEK KESISWAAN
 ========================= */
 
-const BASE_URL =
-window.location.hostname === "localhost"
-  ? "./"
-  : "/WEB.SMPN20KONSEL/";
+const BASE_URL = "./";
 
 const fotoKepala =
 document.getElementById("fotoKepala");
@@ -270,7 +267,7 @@ onSnapshot(docRef, (docSnap) => {
     fotoKepala.src =
     `${BASE_URL}image/guru/${data.nip}.jpg`;
 
-    fotoKepala.onerror = () => {
+    fotoKepala.onerror = () => { fotoKepala.onerror = null;
 
       fotoKepala.src =
       `${BASE_URL}image/default.png`;

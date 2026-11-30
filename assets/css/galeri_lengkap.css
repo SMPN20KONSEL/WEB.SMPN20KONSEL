@@ -8,7 +8,7 @@
 
 body{
 
-  font-family:'Segoe UI',sans-serif;
+  font-family:var(--ds-font);
 
   padding:30px;
 
@@ -19,9 +19,9 @@ body{
   background:
   linear-gradient(
     180deg,
-    #081b33 0%,
+    var(--ds-navy-900) 0%,
     #0d2342 50%,
-    #081b33 100%
+    var(--ds-navy-900) 100%
   );
 
   color:white;
@@ -58,8 +58,8 @@ h2::after{
   background:
   linear-gradient(
     90deg,
-    #3b82f6,
-    #60a5fa
+    var(--ds-sky-400),
+    var(--ds-sky-400)
   );
 
   display:block;
@@ -176,11 +176,11 @@ h2::after{
 }
 
 ::-webkit-scrollbar-track{
-  background:#081b33;
+  background:var(--ds-navy-900);
 }
 
 ::-webkit-scrollbar-thumb{
-  background:#2563eb;
+  background:var(--ds-blue-600);
   border-radius:20px;
 }
 
@@ -189,12 +189,12 @@ h2::after{
 ========================= */
 
 ::selection{
-  background:#2563eb;
+  background:var(--ds-blue-600);
   color:white;
 }
 
 ::-moz-selection{
-  background:#2563eb;
+  background:var(--ds-blue-600);
   color:white;
 }
 
