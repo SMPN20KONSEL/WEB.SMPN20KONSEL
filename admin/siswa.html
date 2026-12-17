@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<style id="auth-pending">html:not(.auth-ok) body{visibility:hidden}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -8,20 +9,16 @@
 
 <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
 
-<link rel="stylesheet" href="../assets/css/admin.css">
-<link rel="stylesheet" href="../assets/css/siswa.css">
+<link rel="stylesheet" href="../assets/css/admin/admin.css">
+<link rel="stylesheet" href="../assets/css/admin/siswa.css">
 
-<style>
-body{
-  display:none;
-}
-</style>
+<link rel="stylesheet" href="../assets/css/admin/siswa-halaman.css">
 
 <script type="module"
-src="../assets/js/auth-guard.js">
+src="../assets/js/core/auth-guard.js">
 </script>
 
-<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/base/fonts.css">
 </head>
 <body>
 
@@ -294,16 +291,16 @@ src="../assets/js/auth-guard.js">
 
 </div>
 
- <script type="module" src="../assets/js/sidebar.js"></script>
+ <script type="module" src="../assets/js/admin/sidebar.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style/dist/xlsx.bundle.js"></script>
+<!-- SheetJS dimuat saat dibutuhkan (core/lazy-libs.js) -->
 
 <script type="module"
-src="../assets/js/admin.js">
+src="../assets/js/admin/admin.js">
 </script>
 
 <script type="module"
-src="../assets/js/siswa.js">
+src="../assets/js/admin/siswa.js">
 </script>
 
 </body>

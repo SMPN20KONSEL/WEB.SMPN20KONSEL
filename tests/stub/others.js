@@ -1,0 +1,10 @@
+export const initializeApp=()=>({}); export const getAnalytics=()=>({});
+export const getStorage=()=>({}); export const ref=(s,p)=>({fullPath:p}); export const uploadBytes=async()=>({}); 
+export const uploadBytesResumable=()=>({on(){},then(){}}); export const getDownloadURL=async(r)=>"https://stub/"+(r&&r.fullPath);
+export const deleteObject=async()=>{}; export const listAll=async()=>({items:[],prefixes:[]});
+const user={uid:"u1",email:"admin@test"};
+export const getAuth=()=>({get currentUser(){return window.__LOGGED_OUT?null:user;}});
+export const onAuthStateChanged=(a,cb)=>{ setTimeout(()=>cb(window.__LOGGED_OUT?null:user),0); return ()=>{}; };
+export const signInWithEmailAndPassword=async()=>({user}); export const signOut=async()=>{}; 
+export const setPersistence=async()=>{}; export const browserLocalPersistence={}; export const browserSessionPersistence={};
+export const sendPasswordResetEmail=async()=>{}; export const createUserWithEmailAndPassword=async()=>({user}); export const updatePassword=async()=>{};

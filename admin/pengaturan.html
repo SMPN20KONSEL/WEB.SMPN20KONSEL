@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<style id="auth-pending">html:not(.auth-ok) body{visibility:hidden}</style>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,97 +9,15 @@
 <title>Setting Website</title>
 
 <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
-<style>
-
-/* ================= MAIN FIX ================= */
-.main{
-  margin-left:250px;
-  width:calc(100% - 250px);
-}
-
-/* TOPBAR */
-.topbar{
-  background:white;
-  padding:20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  box-shadow:0 2px 8px rgba(0,0,0,0.05);
-}
-
-/* CONTENT */
-.content{
-  padding:25px;
-}
-
-/* CARD */
-.card{
-  background:white;
-  padding:25px;
-  border-radius:16px;
-  box-shadow:0 2px 10px rgba(0,0,0,0.05);
-}
-
-/* FORM */
-.form-group{
-  margin-bottom:20px;
-}
-
-label{
-  font-weight:bold;
-  display:block;
-  margin-bottom:8px;
-}
-
-input,textarea{
-  width:100%;
-  padding:14px;
-  border:1px solid #ddd;
-  border-radius:10px;
-}
-
-/* BUTTON */
-.btn{
-  border:none;
-  padding:14px 20px;
-  border-radius:10px;
-  cursor:pointer;
-  color:white;
-  background:#16a34a;
-  font-size:16px;
-}
-
-.btn:hover{
-  opacity:0.9;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-  body{
-    flex-direction:column;
-  }
-
-.main{
-    margin-left:0;
-    width:100%;
-  }
-
-}
-
-</style>
-<style>
-body{
-  display:none;
-}
-</style>
+  <link rel="stylesheet" href="../assets/css/admin/admin.css">
+<link rel="stylesheet" href="../assets/css/admin/pengaturan.css">
+<link rel="stylesheet" href="../assets/css/admin/pengaturan-2.css">
 
 <script type="module"
-src="../assets/js/auth-guard.js">
+src="../assets/js/core/auth-guard.js">
 </script>
 
-<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/base/fonts.css">
 </head>
 
 <body>
@@ -156,45 +75,7 @@ src="../assets/js/auth-guard.js">
 </div>
 
 <!-- ================= FIREBASE ================= -->
-<script type="module">
-
-import { db } from "../assets/js/firebase.js";
-import { doc, setDoc, getDoc } 
-from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
-
-/* LOAD */
-async function loadData(){
-
-  const snap = await getDoc(doc(db,"website","setting"));
-
-  if(snap.exists()){
-    const d = snap.data();
-
-    namaSekolah.value = d.namaSekolah || "";
-    motto.value = d.motto || "";
-    email.value = d.email || "";
-    telepon.value = d.telepon || "";
-    alamat.value = d.alamat || "";
-  }
-}
-
-/* SIMPAN */
-window.simpan = async () => {
-
-  await setDoc(doc(db,"website","setting"),{
-    namaSekolah: namaSekolah.value,
-    motto: motto.value,
-    email: email.value,
-    telepon: telepon.value,
-    alamat: alamat.value
-  });
-
-  alert("Setting berhasil disimpan");
-};
-
-loadData();
-
-</script>
- <script type="module" src="../assets/js/sidebar.js"></script>
+<script type="module" src="../assets/js/admin/pengaturan.js"></script>
+ <script type="module" src="../assets/js/admin/sidebar.js"></script>
 </body>
 </html>

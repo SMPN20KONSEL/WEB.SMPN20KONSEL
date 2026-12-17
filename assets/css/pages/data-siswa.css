@@ -1,0 +1,809 @@
+/* =========================================================
+   IMPORT FONT
+========================================================= */
+
+/* =========================================================
+   ROOT SYSTEM
+========================================================= */
+
+:root{
+  --bg:var(--ds-navy-900);
+  --card:rgba(255,255,255,.06);
+  --card2:rgba(255,255,255,.08);
+  --text:#ffffff;
+  --soft:#cbd5e1;
+  --primary:var(--ds-gold-500);
+  --border:rgba(255,255,255,.10);
+
+  --section1:var(--ds-navy-800);
+  --section2:var(--ds-navy-800);
+  --section3:#0d223d;
+  --section4:#132f52;
+
+  --shadow:
+  0 10px 25px rgba(0,0,0,.25);
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:var(--ds-font);
+  background:var(--ds-navy-900);
+  color:white;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+section{
+  position:relative;
+  z-index:2;
+
+  padding:90px 7%;
+
+  overflow:hidden;
+
+  border-top:
+  1px solid rgba(255,255,255,.04);
+
+  border-bottom:
+  1px solid rgba(255,255,255,.04);
+}
+
+/* Glow Decoration */
+
+section::before{
+  content:'';
+
+  position:absolute;
+
+  width:320px;
+  height:320px;
+
+  border-radius:50%;
+
+  background:
+  rgba(255,255,255,.02);
+
+  top:-120px;
+  right:-120px;
+
+  filter:blur(30px);
+
+  pointer-events:none;
+}
+
+section::after{
+  content:'';
+
+  position:absolute;
+
+  width:250px;
+  height:250px;
+
+  border-radius:50%;
+
+  background:
+  rgba(255,255,255,.015);
+
+  bottom:-100px;
+  left:-100px;
+
+  filter:blur(25px);
+
+  pointer-events:none;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+  position:relative;
+
+  min-height:90vh;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  background:
+  linear-gradient(
+  rgba(0,0,0,.55),
+  rgba(0,0,0,.75)),
+  url('../../../image/upacara.jpg');
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  padding:20px;
+}
+
+.hero::before{
+  content:'';
+
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(
+  to bottom,
+  rgba(0,0,0,.1),
+  rgba(7,20,38,.95)
+  );
+}
+
+.hero-content{
+  position:relative;
+  z-index:3;
+
+  max-width:900px;
+}
+
+.hero-content h1{
+  font-size:68px;
+  font-weight:800;
+
+  margin-bottom:18px;
+
+  line-height:1.2;
+
+  text-shadow:
+  0 10px 30px rgba(0,0,0,.45);
+}
+
+.hero-content span{
+  color:var(--primary);
+}
+
+.hero-content p{
+  font-size:21px;
+
+  color:#dbeafe;
+
+  max-width:750px;
+
+  margin:auto;
+
+  line-height:1.8;
+}
+
+/* =========================================================
+   HERO BUTTON
+========================================================= */
+
+.hero-btn{
+  margin-top:35px;
+}
+
+.hero-btn a{
+  display:inline-flex;
+
+  align-items:center;
+  justify-content:center;
+
+  background:
+  linear-gradient(
+  135deg,
+  var(--ds-gold-500),
+  var(--ds-gold-500)
+  );
+
+  color:white;
+
+  padding:15px 34px;
+
+  border-radius:50px;
+
+  font-weight:700;
+
+  transition:.35s ease;
+
+  box-shadow:
+  0 10px 25px rgba(255,152,0,.35);
+}
+
+.hero-btn a:hover{
+  transform:translateY(-4px);
+
+  box-shadow:
+  0 15px 35px rgba(255,152,0,.45);
+}
+
+/* =========================================================
+   SECTION COLORS
+========================================================= */
+
+.stats-dashboard{
+  background:var(--section1);
+}
+
+.filter-section{
+  background:var(--section2);
+}
+
+#siswa{
+  background:var(--section3);
+}
+
+.alumni-section{
+  background:var(--section4);
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.stats-dashboard{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.stats-left,
+.stats-right{
+  flex:1;
+  min-width:320px;
+
+  background:var(--card);
+
+  backdrop-filter:blur(18px);
+
+  border-radius:25px;
+
+  border:1px solid var(--border);
+
+  padding:28px;
+
+  box-shadow:var(--shadow);
+
+  transition:.35s;
+}
+
+.stats-left:hover,
+.stats-right:hover{
+  transform:translateY(-8px);
+}
+
+.stat-main{
+  text-align:center;
+
+  margin-bottom:20px;
+}
+
+.stat-main h4{
+  color:#cbd5e1;
+  font-size:15px;
+}
+
+.stat-main h2{
+  font-size:48px;
+
+  color:var(--primary);
+
+  margin-top:8px;
+}
+
+.stat-row{
+  display:flex;
+  gap:15px;
+}
+
+.stat-mini{
+  flex:1;
+
+  text-align:center;
+
+  background:var(--card2);
+
+  border-radius:18px;
+
+  padding:18px;
+
+  transition:.35s;
+
+  border:1px solid transparent;
+}
+
+.stat-mini:hover{
+  transform:translateY(-5px);
+
+  border-color:var(--primary);
+}
+
+.stat-mini h4{
+  font-size:13px;
+  color:#cbd5e1;
+}
+
+.stat-mini h2{
+  margin-top:6px;
+  font-size:24px;
+}
+
+.stat-main i,
+.stat-mini i{
+  color:var(--primary);
+}
+/* =========================================================
+   FILTER SECTION
+========================================================= */
+
+.filter-section{
+  padding-top:70px;
+  padding-bottom:70px;
+}
+
+.filter-card{
+  display:flex;
+
+  gap:20px;
+  flex-wrap:wrap;
+
+  background:var(--card);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid var(--border);
+
+  border-radius:28px;
+
+  padding:28px;
+
+  box-shadow:var(--shadow);
+}
+
+.filter-item{
+  flex:1;
+  min-width:260px;
+}
+
+.filter-label{
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  color:#dbeafe;
+
+  font-size:14px;
+
+  margin-bottom:10px;
+
+  font-weight:600;
+}
+
+.filter-label i{
+  color:var(--primary);
+}
+
+.filter-select{
+  width:100%;
+
+  padding:14px 16px;
+
+  border-radius:14px;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  background:
+  rgba(255,255,255,.05);
+
+  color:white;
+
+  outline:none;
+
+  cursor:pointer;
+
+  transition:.35s;
+}
+
+.filter-select:hover{
+  border-color:var(--primary);
+}
+
+.filter-select:focus{
+  border-color:var(--primary);
+
+  box-shadow:
+  0 0 0 4px
+  rgba(255,179,0,.15);
+}
+
+.filter-select option{
+  background:var(--ds-navy-800);
+  color:white;
+}
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-title{
+  text-align:center;
+
+  max-width:800px;
+
+  margin:auto auto 50px;
+}
+
+.section-title h2{
+  font-size:42px;
+
+  font-weight:800;
+
+  color:var(--ds-gold-300);
+
+  margin-bottom:10px;
+}
+
+.section-title p{
+  color:#cbd5e1;
+
+  font-size:16px;
+
+  line-height:1.8;
+}
+
+.section-title i{
+  margin-right:10px;
+}
+
+/* =========================================================
+   SISWA GRID
+========================================================= */
+
+.siswa-grid{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fill,minmax(330px,1fr));
+
+  gap:20px;
+}
+
+/* =========================================================
+   CARD SISWA
+========================================================= */
+
+.siswa-card{
+  display:flex;
+
+  align-items:center;
+
+  gap:16px;
+
+  background:
+  rgba(255,255,255,.05);
+
+  backdrop-filter:blur(15px);
+
+  border-radius:20px;
+
+  padding:18px;
+
+  border:
+  1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,.18);
+
+  transition:.35s ease;
+}
+
+.siswa-card:hover{
+  transform:
+  translateY(-8px);
+
+  border-color:var(--primary);
+
+  box-shadow:
+  0 15px 35px rgba(0,0,0,.30);
+}
+
+/* FOTO */
+
+.siswa-card img{
+  width:78px;
+  height:78px;
+
+  border-radius:18px;
+
+  object-fit:cover;
+
+  border:
+  2px solid var(--primary);
+
+  flex-shrink:0;
+}
+
+/* CONTENT */
+
+.siswa-content{
+  display:flex;
+
+  flex-direction:column;
+
+  gap:6px;
+
+  width:100%;
+}
+
+.siswa-content h3{
+  font-size:17px;
+
+  color:white;
+
+  font-weight:700;
+}
+
+.siswa-content p{
+  display:flex;
+
+  justify-content:space-between;
+
+  color:#cbd5e1;
+
+  font-size:13px;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading-box{
+  text-align:center;
+
+  padding:40px;
+
+  grid-column:1 / -1;
+
+  color:#cbd5e1;
+}
+
+.loading-box i{
+  color:var(--primary);
+
+  font-size:30px;
+
+  margin-bottom:10px;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+.siswa-card,
+.stats-left,
+.stats-right,
+.stat-mini,
+.filter-card{
+  animation:
+  fadeUp .6s ease;
+}
+
+/* =========================================================
+   RESPONSIVE LAPTOP
+========================================================= */
+
+@media(max-width:1200px){
+
+  .hero-content h1{
+    font-size:58px;
+  }
+
+  .section-title h2{
+    font-size:38px;
+  }
+
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media(max-width:992px){
+
+  section{
+    padding:80px 6%;
+  }
+
+  .hero{
+    min-height:auto;
+
+    padding:
+    140px 20px
+    90px;
+  }
+
+  .hero-content h1{
+    font-size:50px;
+  }
+
+  .hero-content p{
+    font-size:18px;
+  }
+
+  .stats-dashboard{
+    flex-direction:column;
+  }
+
+  .filter-card{
+    flex-direction:column;
+  }
+
+  .siswa-grid{
+    grid-template-columns:
+    repeat(2,1fr);
+  }
+
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media(max-width:768px){
+
+  section{
+    padding:70px 5%;
+  }
+
+  .hero{
+    padding:
+    120px 20px
+    70px;
+  }
+
+  .hero-content h1{
+    font-size:40px;
+  }
+
+  .hero-content p{
+    font-size:16px;
+  }
+
+  .hero-btn a{
+    padding:
+    14px 28px;
+
+    font-size:15px;
+  }
+
+  .section-title{
+    margin-bottom:40px;
+  }
+
+  .section-title h2{
+    font-size:32px;
+  }
+
+  .section-title p{
+    font-size:15px;
+  }
+
+  .stat-row{
+    flex-direction:column;
+  }
+
+  .siswa-grid{
+    grid-template-columns:1fr;
+  }
+
+  .siswa-card{
+    padding:16px;
+  }
+
+  .siswa-card img{
+    width:70px;
+    height:70px;
+  }
+
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media(max-width:480px){
+
+  .hero{
+    padding:
+    100px 15px
+    60px;
+  }
+
+  .hero-content h1{
+    font-size:32px;
+  }
+
+  .hero-content p{
+    font-size:14px;
+  }
+
+  .hero-btn{
+    margin-top:28px;
+  }
+
+  .hero-btn a{
+    width:100%;
+
+    border-radius:18px;
+  }
+
+  .section-title h2{
+    font-size:26px;
+  }
+
+  .filter-card{
+    padding:20px;
+  }
+
+  .filter-item{
+    min-width:100%;
+  }
+
+  .siswa-card{
+    flex-direction:row;
+    gap:12px;
+  }
+
+  .siswa-card img{
+    width:60px;
+    height:60px;
+
+    border-radius:14px;
+  }
+
+  .siswa-content h3{
+    font-size:15px;
+  }
+
+  .siswa-content p{
+    font-size:12px;
+  }
+
+}

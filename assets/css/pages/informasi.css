@@ -1,0 +1,445 @@
+/* =========================================================
+   ROOT
+========================================================= */
+:root{
+  --primary:var(--ds-blue-600);
+  --primary-light:var(--ds-blue-600);
+  --accent:var(--ds-sky-400);
+
+  --bg-dark:var(--ds-navy-900);
+  --bg-dark2:var(--ds-navy-800);
+
+  --white:#ffffff;
+  --text-soft:#d9e4f5;
+  --gray:#666;
+
+  --radius:24px;
+
+  --shadow:
+    0 15px 40px rgba(0,0,0,.15);
+
+  --transition:.35s ease;
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:var(--ds-font);
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--bg-dark) 0%,
+      var(--bg-dark2) 50%,
+      var(--bg-dark) 100%
+    );
+
+  color:#fff;
+  line-height:1.8;
+  overflow-x:hidden;
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+::-webkit-scrollbar{
+  width:10px;
+  height:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#071726;
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--primary);
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:var(--primary-light);
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero{
+  min-height:80vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  padding:120px 8%;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,.65),
+      rgba(0,0,0,.65)
+    ),
+    url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1600&auto=format&fit=crop');
+
+  background-size:cover;
+  background-position:center;
+}
+
+.hero-content{
+  max-width:850px;
+
+  padding:40px;
+
+  background:
+    rgba(255,255,255,.05);
+
+  backdrop-filter:blur(12px);
+
+  border:
+    1px solid rgba(255,255,255,.1);
+
+  border-radius:30px;
+}
+
+.hero-content h1{
+  font-size:clamp(45px,8vw,75px);
+
+  margin-bottom:20px;
+
+  line-height:1.2;
+}
+
+.hero-content h1 span{
+  color:var(--accent);
+
+  text-shadow:
+    0 0 15px rgba(0,180,255,.5);
+}
+
+.hero-content p{
+  font-size:20px;
+  color:#eee;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+section{
+  padding:90px 8%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h2{
+  font-size:42px;
+  color:var(--ds-gold-300);
+  margin-bottom:15px;
+}
+
+.section-title p{
+  max-width:700px;
+  margin:auto;
+  color:#ddd;
+}
+
+/* =========================================================
+   ABOUT
+========================================================= */
+.about-kesiswaan{
+  max-width:1200px;
+  margin:auto;
+
+  display:flex;
+  align-items:center;
+  gap:50px;
+  flex-wrap:wrap;
+}
+
+.about-kesiswaan img{
+  width:420px;
+
+  border-radius:30px;
+
+  object-fit:cover;
+
+  transition:var(--transition);
+
+  box-shadow:var(--shadow);
+}
+
+.about-kesiswaan img:hover{
+  transform:scale(1.03);
+}
+
+.about-text{
+  flex:1;
+}
+
+.about-text h3{
+  font-size:34px;
+  color:var(--accent);
+  margin-bottom:20px;
+}
+
+.about-text p{
+  margin-bottom:15px;
+  text-align:justify;
+  color:#f1f1f1;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+.card{
+  max-width:1200px;
+  margin:40px auto;
+
+  background:#fff;
+
+  color:#222;
+
+  padding:40px;
+
+  border-radius:30px;
+
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.12);
+
+  transition:var(--transition);
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card h2{
+  color:var(--primary);
+  margin-bottom:20px;
+  font-size:32px;
+}
+
+.card p{
+  color:#555;
+  margin-bottom:20px;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+.table-wrapper{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+
+  margin-top:20px;
+  margin-bottom:20px;
+
+  border-radius:20px;
+}
+
+table{
+  width:100%;
+  min-width:700px;
+
+  border-collapse:collapse;
+
+  overflow:hidden;
+
+  border-radius:20px;
+
+  background:#fff;
+}
+
+thead{
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary-light)
+    );
+}
+
+thead th{
+  color:#fff;
+
+  padding:18px;
+
+  text-align:center;
+
+  font-size:15px;
+
+  font-weight:700;
+}
+
+tbody td{
+  padding:16px;
+
+  text-align:center;
+
+  color:#444;
+
+  border-bottom:
+    1px solid #edf1f7;
+}
+
+tbody tr{
+  transition:.3s;
+}
+
+tbody tr:nth-child(even){
+  background:#f8fbff;
+}
+
+tbody tr:hover{
+  background:#eaf3ff;
+}
+
+/* =========================================================
+   LINK
+========================================================= */
+.link-utama{
+  color:var(--primary);
+  font-weight:700;
+  text-decoration:none;
+}
+
+.link-utama:hover{
+  color:var(--accent);
+  text-decoration:underline;
+}
+
+/* =========================================================
+   INFO LINK
+========================================================= */
+.info-link{
+  margin-top:15px;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+[data-aos]{
+  transition-duration:.8s !important;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* =========================================================
+   MOBILE TABLET
+========================================================= */
+@media(max-width:992px){
+
+  .about-kesiswaan{
+    flex-direction:column;
+  }
+
+  .about-kesiswaan img{
+    width:100%;
+  }
+
+  .hero-content p{
+    font-size:18px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+@media(max-width:768px){
+
+  section{
+    padding:70px 20px;
+  }
+
+  .hero{
+    min-height:70vh;
+    padding:90px 20px;
+  }
+
+  .hero-content{
+    padding:30px 20px;
+  }
+
+  .hero-content h1{
+    font-size:45px;
+  }
+
+  .hero-content p{
+    font-size:16px;
+  }
+
+  .section-title h2{
+    font-size:32px;
+  }
+
+  .about-text h3{
+    font-size:28px;
+  }
+
+  .card{
+    padding:25px;
+    border-radius:24px;
+  }
+
+  .card h2{
+    font-size:25px;
+  }
+
+  table{
+    min-width:650px;
+  }
+}
+
+/* =========================================================
+   EXTRA SMALL DEVICE
+========================================================= */
+@media(max-width:480px){
+
+  .hero-content h1{
+    font-size:34px;
+  }
+
+  .hero-content p{
+    font-size:15px;
+  }
+
+  .section-title h2{
+    font-size:28px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+  .card h2{
+    font-size:22px;
+  }
+}

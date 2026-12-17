@@ -1,0 +1,1728 @@
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root{
+
+--primary:var(--ds-blue-600);
+--primary2:var(--ds-sky-400);
+
+--secondary:var(--ds-gold-300);
+
+--dark:var(--ds-navy-900);
+--dark2:var(--ds-navy-800);
+
+--card:rgba(255,255,255,.08);
+
+--text:#ffffff;
+--muted:#d7d7d7;
+
+--radius:25px;
+
+--shadow:
+0 15px 35px rgba(0,0,0,.25);
+
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+font-family:var(--ds-font);
+
+background:
+linear-gradient(
+180deg,
+var(--ds-navy-900) 0%,
+var(--ds-navy-800) 50%,
+var(--ds-navy-900) 100%
+);
+
+color:#fff;
+
+overflow-x:hidden;
+
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+section{
+
+padding:90px 8%;
+
+}
+
+.section-title{
+
+text-align:center;
+
+margin-bottom:60px;
+
+}
+
+.section-title h2{
+
+font-size:42px;
+
+color:var(--ds-gold-300);
+
+margin-bottom:15px;
+
+font-weight:700;
+
+}
+
+.section-title p{
+
+max-width:800px;
+
+margin:auto;
+
+line-height:1.8;
+
+color:#d9d9d9;
+
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:100px 8%;
+
+background:
+
+linear-gradient(
+rgba(0,0,0,.65),
+rgba(0,0,0,.65)
+),
+
+url("../../../image/kesiswaan/Gambar 4.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+}
+
+.hero-content{
+
+max-width:900px;
+
+}
+
+.hero-content h1{
+
+font-size:72px;
+
+line-height:1.2;
+
+margin-bottom:20px;
+
+}
+
+.hero-content h1 span{
+
+color:var(--ds-sky-400);
+
+}
+
+.hero-content p{
+
+font-size:20px;
+
+line-height:1.9;
+
+color:#f2f2f2;
+
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.hero-btn{
+
+margin-top:35px;
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+}
+
+.hero-btn a,
+.btn-primary{
+
+padding:16px 38px;
+
+border-radius:16px;
+
+text-decoration:none;
+
+font-weight:700;
+
+color:#fff;
+
+background:
+
+linear-gradient(
+135deg,
+var(--ds-sky-400),
+var(--ds-sky-400)
+);
+
+transition:.3s;
+
+box-shadow:
+0 15px 30px
+rgba(0,180,255,.3);
+
+}
+
+.hero-btn a:hover,
+.btn-primary:hover{
+
+transform:translateY(-5px);
+
+box-shadow:
+0 20px 40px
+rgba(0,180,255,.4);
+
+}
+
+/* =========================================================
+   TENTANG BK
+========================================================= */
+
+#tentang-bk{
+
+background:
+rgba(255,255,255,.03);
+
+}
+
+.about-bk{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:60px;
+
+flex-wrap:wrap;
+
+}
+
+.about-bk img{
+
+width:430px;
+
+max-width:100%;
+
+border-radius:30px;
+
+object-fit:cover;
+
+box-shadow:
+0 20px 40px
+rgba(0,0,0,.3);
+
+transition:.4s;
+
+}
+
+.about-bk img:hover{
+
+transform:scale(1.03);
+
+}
+
+.about-text{
+
+flex:1;
+
+min-width:300px;
+
+}
+
+.about-text h3{
+
+font-size:38px;
+
+margin-bottom:20px;
+
+color:var(--ds-gold-300);
+
+font-weight:700;
+
+}
+
+.about-text p{
+
+line-height:2;
+
+margin-bottom:25px;
+
+color:#ececec;
+
+}
+
+
+/* =========================================================
+   LIST
+========================================================= */
+
+.list{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.list-item{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+font-size:17px;
+
+color:#fff;
+
+}
+
+.list-item i{
+
+font-size:20px;
+
+color:#4caf50;
+
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(260px,1fr));
+
+gap:25px;
+
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.card{
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+padding:30px;
+
+border-radius:25px;
+
+text-align:center;
+
+position:relative;
+
+overflow:hidden;
+
+transition:.35s;
+
+box-shadow:
+0 15px 35px
+rgba(0,0,0,.2);
+
+}
+
+.card:hover{
+
+transform:
+translateY(-10px);
+
+box-shadow:
+0 25px 45px
+rgba(0,0,0,.35);
+
+}
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:-100%;
+
+width:100%;
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.08),
+
+transparent
+
+);
+
+transition:.7s;
+
+}
+
+.card:hover::before{
+
+left:100%;
+
+}
+
+
+/* =========================================================
+   ICON CARD
+========================================================= */
+
+.card i{
+
+font-size:42px;
+
+color:var(--ds-sky-400);
+
+margin-bottom:18px;
+
+}
+
+.card h3{
+
+font-size:24px;
+
+margin-bottom:12px;
+
+font-weight:700;
+
+color:#fff;
+
+}
+
+.card p{
+
+line-height:1.9;
+
+color:#dadada;
+
+}
+
+
+/* =========================================================
+   CARD GAMBAR
+========================================================= */
+
+.card img{
+
+width:120px;
+
+height:120px;
+
+object-fit:cover;
+
+border-radius:50%;
+
+border:4px solid var(--ds-gold-300);
+
+margin-bottom:18px;
+
+box-shadow:
+
+0 10px 25px
+
+rgba(0,0,0,.25);
+
+}
+
+
+/* =========================================================
+   STATISTIK
+========================================================= */
+
+.card h2{
+
+font-size:42px;
+
+margin-bottom:10px;
+
+color:var(--ds-gold-300);
+
+font-weight:800;
+
+}
+
+.card:hover h2{
+
+transform:scale(1.05);
+
+transition:.3s;
+
+}
+
+
+/* =========================================================
+   DOKUMEN CARD
+========================================================= */
+
+.card a{
+
+display:inline-block;
+
+margin-top:15px;
+
+padding:10px 25px;
+
+border-radius:12px;
+
+text-decoration:none;
+
+font-weight:600;
+
+color:#fff;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+var(--ds-sky-400),
+
+var(--ds-sky-400)
+
+);
+
+transition:.3s;
+
+}
+
+.card a:hover{
+
+transform:translateY(-3px);
+
+}
+
+
+/* =========================================================
+   GALERI
+========================================================= */
+
+.card img:not([style]){
+
+width:100%;
+
+height:220px;
+
+border-radius:18px;
+
+object-fit:cover;
+
+border:none;
+
+margin-bottom:15px;
+
+transition:.4s;
+
+}
+
+.card img:not([style]):hover{
+
+transform:scale(1.05);
+
+}
+
+
+/* =========================================================
+   GARIS PEMBATAS
+========================================================= */
+
+.card hr{
+
+border:none;
+
+height:1px;
+
+background:
+
+rgba(255,255,255,.1);
+
+margin:18px 0;
+
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-container{
+
+overflow-x:auto;
+
+background:
+rgba(255,255,255,.06);
+
+backdrop-filter:blur(12px);
+
+border-radius:25px;
+
+box-shadow:
+0 15px 35px
+rgba(0,0,0,.2);
+
+padding:5px;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+overflow:hidden;
+
+}
+
+thead{
+
+background:
+
+linear-gradient(
+135deg,
+var(--ds-blue-600),
+var(--ds-blue-600)
+);
+
+}
+
+th{
+
+padding:18px;
+
+font-size:17px;
+
+font-weight:700;
+
+color:#fff;
+
+text-align:center;
+
+}
+
+td{
+
+padding:16px;
+
+text-align:center;
+
+color:#eaeaea;
+
+}
+
+tbody tr{
+
+border-bottom:
+1px solid
+rgba(255,255,255,.08);
+
+transition:.3s;
+
+}
+
+tbody tr:hover{
+
+background:
+rgba(255,255,255,.05);
+
+}
+
+
+/* =========================================================
+   PROGRAM KERJA
+========================================================= */
+
+.program-card{
+
+background:
+rgba(255,255,255,.08);
+
+padding:30px;
+
+border-radius:25px;
+
+box-shadow:
+0 15px 35px
+rgba(0,0,0,.2);
+
+}
+
+.program-card ul{
+
+list-style:none;
+
+}
+
+.program-card ul li{
+
+padding:15px 0;
+
+border-bottom:
+1px solid
+rgba(255,255,255,.08);
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+color:#fff;
+
+}
+
+.program-card ul li:last-child{
+
+border-bottom:none;
+
+}
+
+.program-card i{
+
+color:#4caf50;
+
+font-size:20px;
+
+}
+
+
+/* =========================================================
+   ALUR PELAYANAN
+========================================================= */
+
+.alur-card{
+
+max-width:800px;
+
+margin:auto;
+
+background:
+rgba(255,255,255,.08);
+
+padding:35px;
+
+border-radius:25px;
+
+backdrop-filter:blur(10px);
+
+box-shadow:
+0 15px 35px
+rgba(0,0,0,.2);
+
+}
+
+.alur-card p{
+
+position:relative;
+
+padding-left:60px;
+
+margin:25px 0;
+
+font-size:18px;
+
+line-height:1.8;
+
+color:#f5f5f5;
+
+}
+
+.alur-card p::before{
+
+content:attr(data-step);
+
+position:absolute;
+
+left:0;
+
+top:50%;
+
+transform:translateY(-50%);
+
+width:36px;
+
+height:36px;
+
+border-radius:50%;
+
+background:
+
+linear-gradient(
+135deg,
+var(--ds-sky-400),
+var(--ds-sky-400)
+);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-weight:700;
+
+color:#fff;
+
+}
+
+.alur-card p:not(:last-child)::after{
+
+content:"";
+
+position:absolute;
+
+left:17px;
+
+top:38px;
+
+width:2px;
+
+height:30px;
+
+background:
+rgba(255,255,255,.2);
+
+}
+
+.alur-card p:hover{
+
+transform:translateX(8px);
+
+transition:.3s;
+
+}
+
+
+/* =========================================================
+   MOTIVASI
+========================================================= */
+
+.motivasi{
+
+text-align:center;
+
+}
+
+.motivasi-box{
+
+max-width:900px;
+
+margin:auto;
+
+padding:60px 40px;
+
+border-radius:30px;
+
+background:
+
+linear-gradient(
+135deg,
+#2196f3,
+var(--ds-blue-600)
+);
+
+box-shadow:
+0 20px 40px
+rgba(33,150,243,.3);
+
+}
+
+.motivasi-box i{
+
+font-size:55px;
+
+margin-bottom:25px;
+
+color:#fff;
+
+}
+
+.motivasi-box h2{
+
+font-size:34px;
+
+line-height:1.6;
+
+margin-bottom:20px;
+
+}
+
+.motivasi-box p{
+
+font-size:18px;
+
+opacity:.95;
+
+}
+
+
+/* =========================================================
+   FORM KONSULTASI
+========================================================= */
+
+.form-container{
+
+max-width:750px;
+
+margin:auto;
+
+padding:40px;
+
+border-radius:30px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(10px);
+
+box-shadow:
+0 15px 35px
+rgba(0,0,0,.25);
+
+}
+
+.form{
+
+display:flex;
+
+flex-direction:column;
+
+gap:18px;
+
+}
+
+.form input,
+.form textarea,
+.form select{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+outline:none;
+
+border-radius:15px;
+
+background:#0f2236;
+
+color:#fff;
+
+font-size:16px;
+
+transition:.3s;
+
+}
+
+.form textarea{
+
+resize:vertical;
+
+min-height:140px;
+
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus{
+
+box-shadow:
+0 0 0 3px
+rgba(30,136,229,.3);
+
+}
+
+.form input::placeholder,
+.form textarea::placeholder{
+
+color:#bfc8d3;
+
+}
+
+.btn-primary{
+
+border:none;
+
+cursor:pointer;
+
+font-size:17px;
+
+font-weight:700;
+
+padding:18px;
+
+width:100%;
+
+}
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+.faq{
+
+max-width:900px;
+
+margin:auto;
+
+}
+
+.faq-item{
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(10px);
+
+padding:25px;
+
+margin-bottom:20px;
+
+border-radius:20px;
+
+border:
+1px solid
+rgba(255,255,255,.08);
+
+transition:.3s;
+
+}
+
+.faq-item:hover{
+
+transform:translateY(-5px);
+
+border-color:var(--ds-blue-600);
+
+box-shadow:
+0 15px 30px
+rgba(0,0,0,.2);
+
+}
+
+.faq-item b{
+
+display:block;
+
+font-size:20px;
+
+margin-bottom:12px;
+
+color:#fff;
+
+}
+
+.faq-item p{
+
+line-height:1.8;
+
+color:#d9d9d9;
+
+}
+
+
+/* =========================================================
+   GALERI BK
+========================================================= */
+/* =====================================================
+   GALERI KEGIATAN BK
+===================================================== */
+
+.galeri-bk{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.galeri-bk .card{
+    background:linear-gradient(135deg,var(--ds-blue-600),var(--ds-blue-600));
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    transition:.4s;
+}
+
+.galeri-bk .card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+.gambar{
+    position:relative;
+    overflow:hidden;
+}
+
+.gambar img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    display:block;
+    transition:.5s;
+}
+
+.card:hover .gambar img{
+    transform:scale(1.1);
+}
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    transition:.4s;
+}
+
+.card:hover .overlay{
+    opacity:1;
+}
+
+.overlay a{
+    text-decoration:none;
+    color:#ffffff;
+    background:#f9a825;
+    padding:12px 25px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.overlay a:hover{
+    background:#ffca28;
+    color:var(--ds-blue-600);
+}
+
+.konten{
+    padding:25px;
+}
+
+/* Judul */
+
+.konten h3{
+    color:var(--ds-gold-300);
+    font-size:24px;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+/* Deskripsi */
+
+.konten p{
+    color:#ffffff;
+    line-height:1.8;
+    text-align:justify;
+}
+
+/* Judul Section */
+
+.section-title h2{
+    color:var(--ds-gold-300);
+    font-size:38px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#ffffff;
+    text-align:center;
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* Background Section */
+
+.section{
+    padding:80px 8%;
+    background:linear-gradient(135deg,#002b5b,var(--ds-blue-600),var(--ds-blue-600));
+}
+
+
+/* ==========================================
+   SECTION TATA TERTIB BK
+========================================== */
+
+.section{
+    padding:80px 20px;
+    background:linear-gradient(135deg,var(--ds-navy-800),var(--ds-blue-600));
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    color:#fff;
+    font-size:2rem;
+    font-weight:700;
+    position:relative;
+    display:inline-block;
+    padding-bottom:10px;
+}
+
+.section-title h2::after{
+    content:"";
+    width:80px;
+    height:4px;
+    background:var(--ds-gold-300);
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:0;
+    border-radius:5px;
+}
+
+/* Card */
+
+.card{
+    background:#4a28f3;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card i{
+    font-size:70px;
+    color:#f4b400;
+    margin-bottom:20px;
+}
+
+.card h3{
+    color:#f7f7f8;
+    font-size:1.8rem;
+    margin-bottom:20px;
+}
+
+/* List */
+
+.card ol{
+    text-align:left;
+    line-height:1.9;
+    color:#ffffff;
+    font-size:16px;
+    padding-left:25px;
+}
+
+.card ol li{
+    margin-bottom:12px;
+    padding-left:5px;
+}
+
+.card ol li::marker{
+    color:#feffff;
+    font-weight:bold;
+}
+
+/* Tombol Download */
+
+.btn-download{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:20px;
+    padding:14px 28px;
+    background:linear-gradient(135deg,var(--ds-blue-600),var(--ds-blue-600));
+    color:#fdfdff;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:600;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(247, 250, 255, 0.3);
+}
+
+.btn-download:hover{
+    background:linear-gradient(135deg,var(--ds-blue-600),var(--ds-blue-600));
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(254, 254, 255, 0.4);
+}
+
+.btn-download i{
+    font-size:18px;
+    color:#fff;
+    margin:0;
+}
+
+.card{
+    animation:fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================================================
+   KONTAK BK
+========================================================= */
+
+.contact{
+
+max-width:950px;
+
+margin:auto;
+
+padding:50px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+border-radius:30px;
+
+box-shadow:
+0 15px 40px
+rgba(0,0,0,.25);
+
+}
+
+.contact h2{
+
+font-size:42px;
+
+text-align:center;
+
+margin-bottom:40px;
+
+color:var(--ds-gold-300);
+
+}
+
+.contact-body{
+
+display:flex;
+
+gap:40px;
+
+align-items:flex-start;
+
+flex-wrap:wrap;
+
+}
+
+.contact-body img{
+
+width:180px;
+
+height:180px;
+
+object-fit:cover;
+
+border-radius:50%;
+
+border:5px solid var(--ds-gold-300);
+
+box-shadow:
+0 15px 30px
+rgba(0,0,0,.3);
+
+}
+
+.contact-content{
+
+flex:1;
+
+display:flex;
+
+flex-direction:column;
+
+gap:18px;
+
+}
+
+.contact-content p{
+
+display:flex;
+
+align-items:flex-start;
+
+gap:15px;
+
+font-size:20px;
+
+line-height:1.8;
+
+color:#f1f1f1;
+
+}
+
+.contact-content i{
+
+width:28px;
+
+text-align:center;
+
+color:var(--ds-sky-400);
+
+}
+
+
+/* =========================================================
+   FOOTER SPACE
+========================================================= */
+
+footer{
+
+margin-top:80px;
+
+}
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+.card,
+.faq-item,
+.galeri img,
+.contact,
+.table-container,
+.form-container{
+
+animation:
+fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0);
+
+}
+
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#071524;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:var(--ds-blue-600);
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:var(--ds-sky-400);
+
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media(max-width:992px){
+
+.hero-content h1{
+
+font-size:55px;
+
+}
+
+.about-bk{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.about-text{
+
+width:100%;
+
+}
+
+.contact-body{
+
+flex-direction:column;
+
+align-items:center;
+
+text-align:center;
+
+}
+
+.contact-content p{
+
+justify-content:center;
+
+}
+
+}
+
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media(max-width:768px){
+
+section{
+
+padding:70px 6%;
+
+}
+
+.hero{
+
+min-height:85vh;
+
+}
+
+.hero-content h1{
+
+font-size:40px;
+
+}
+
+.hero-content p{
+
+font-size:16px;
+
+}
+
+.section-title h2{
+
+font-size:30px;
+
+}
+
+.about-text h3{
+
+font-size:28px;
+
+}
+
+.card{
+
+padding:25px 20px;
+
+}
+
+.motivasi-box{
+
+padding:35px 20px;
+
+}
+
+.contact{
+
+padding:30px 20px;
+
+}
+
+.contact h2{
+
+font-size:30px;
+
+}
+
+.contact-body img{
+
+width:140px;
+
+height:140px;
+
+}
+
+.contact-content p{
+
+font-size:16px;
+
+}
+
+th,
+td{
+
+padding:12px;
+
+font-size:14px;
+
+}
+
+.form-container{
+
+padding:25px;
+
+}
+
+}
+
+
+/* =========================================================
+   RESPONSIVE SMALL MOBILE
+========================================================= */
+
+@media(max-width:480px){
+
+.hero-content h1{
+
+font-size:34px;
+
+}
+
+.hero-btn{
+
+flex-direction:column;
+
+}
+
+.hero-btn a{
+
+width:100%;
+
+}
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+.galeri{
+
+grid-template-columns:1fr;
+
+}
+
+.dokumen{
+
+grid-template-columns:1fr;
+
+}
+
+.btn-primary{
+
+width:100%;
+
+}
+
+}

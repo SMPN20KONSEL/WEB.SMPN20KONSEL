@@ -1,0 +1,71 @@
+rules_version = '2';
+
+// =====================================================================
+// DRAFT — JANGAN DI-DEPLOY SEBELUM DISETUJUI & DIUJI DI EMULATOR.
+// Ganti ADMIN_EMAILS dengan email admin yang sah (atau pakai custom claim).
+// Koleksi di bawah diambil dari pemakaian di kode (lihat SECURITY.md).
+// =====================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- fungsi bantu ------------------------------------------------
+    function signedIn() { return request.auth != null; }
+    // Admin = pengguna login yang emailnya terdaftar & terverifikasi.
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['ADMIN1@contoh.sch.id', 'ADMIN2@contoh.sch.id'];
+    }
+    function str(f, max) { return f is string && f.size() > 0 && f.size() <= max; }
+
+    // ---- konten publik: baca bebas, tulis hanya admin -----------------
+    match /berita/{id}         { allow read: if true; allow write: if isAdmin(); }
+    match /galeri/{id}         { allow read: if true; allow write: if isAdmin(); }
+    match /video_sekolah/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /pengumuman/{id}     { allow read: if true; allow write: if isAdmin(); }
+    match /jadwal/{id}         { allow read: if true; allow write: if isAdmin(); }
+    match /jadwalbk/{id}       { allow read: if true; allow write: if isAdmin(); }
+    match /jabatan/{id}        { allow read: if true; allow write: if isAdmin(); }
+    match /pengurus_osis/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /master_data/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /website/{id}        { allow read: if true; allow write: if isAdmin(); }
+
+    // ---- data orang: dibaca publik oleh halaman Data Siswa/Informasi ----
+    // (lihat SECURITY.md butir 2: nama + NIS + kelas + gender terbuka)
+    match /guru/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /siswa/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /alumni/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    // ---- kelulusan: DATA PRIBADI ---------------------------------------
+    // Opsi A (sama dengan perilaku sekarang, TIDAK aman): allow read: if true;
+    // Opsi B (disarankan): pencarian satu hasil saja. Memutus pemindaian seluruh
+    // koleksi dari browser, tetapi cek kelulusan lewat query nomorUjian limit(1)
+    // tetap jalan. Syarat: hapus "fallback baca penuh" di kelulusan.repo.js dan
+    // pastikan nomorUjian tersimpan polos (hanya angka).
+    match /kelulusan/{id} {
+      allow get: if isAdmin();
+      allow list: if request.query.limit <= 1 || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // ---- komentar & pengunjung: boleh dibuat publik, dengan batas isi --------
+    match /komentar/{id} {
+      allow read: if true;                    // berisi email -> lihat SECURITY.md butir 3
+      allow create: if str(request.resource.data.nama, 80)
+                    && str(request.resource.data.pesan, 1000)
+                    && str(request.resource.data.beritaId, 100)
+                    && request.resource.data.keys().hasOnly(['beritaId','nama','email','pesan','createdAt']);
+      allow update, delete: if isAdmin();
+    }
+    match /pengunjung/{email} {
+      allow read: if true;                    // berisi email -> lihat SECURITY.md butir 3
+      allow create, update: if str(request.resource.data.nama, 80)
+                    && str(request.resource.data.pesan, 1000)
+                    && request.resource.data.keys().hasOnly(['nama','email','pesan','waktu']);
+      allow delete: if isAdmin();
+    }
+
+    // ---- selain itu: tolak -------------------------------------------------
+    match /{document=**} { allow read, write: if false; }
+  }
+}

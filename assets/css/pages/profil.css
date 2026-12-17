@@ -1,0 +1,789 @@
+/* ======================================================
+   PROFIL SEKOLAH - SMPN 20 KONAWE SELATAN
+====================================================== */
+
+/* ================= GLOBAL ================= */
+
+body{
+  margin:0;
+  padding:0;
+  font-family:var(--ds-font);
+
+  background:
+  linear-gradient(
+    180deg,
+    var(--ds-navy-900) 0%,
+    #0d2342 50%,
+    var(--ds-navy-900) 100%
+  );
+
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+  position:relative;
+  height:95vh;
+  background:
+    linear-gradient(rgba(5,15,35,.78),rgba(5,15,35,.78)),
+    url("../../../image/Profil SMP.jpg") center/cover no-repeat;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at top right,
+    rgba(255,255,255,.12),
+    transparent 40%);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:850px;
+  animation:fadeUp 1s ease;
+}
+
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+
+  color:white;
+  padding:12px 22px;
+  border-radius:50px;
+  font-size:.95rem;
+  margin-bottom:25px;
+
+  border:1px solid rgba(255,255,255,.1);
+}
+
+.hero h1{
+  font-size:4rem;
+  color:white;
+  margin:0;
+  font-weight:800;
+  letter-spacing:2px;
+  text-shadow:0 5px 20px rgba(0,0,0,.4);
+}
+
+.hero p{
+  color:#dbeafe;
+  font-size:1.15rem;
+  line-height:1.9;
+  margin-top:25px;
+}
+
+.hero-btn{
+  margin-top:40px;
+}
+
+.hero-btn a{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+
+  padding:16px 35px;
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--ds-blue-600),
+    var(--ds-blue-600)
+  );
+
+  color:white;
+  text-decoration:none;
+  border-radius:60px;
+  font-weight:600;
+
+  transition:.4s;
+
+  box-shadow:
+  0 10px 30px rgba(37,99,235,.35);
+}
+
+.hero-btn a:hover{
+  transform:translateY(-5px);
+
+  box-shadow:
+  0 15px 35px rgba(37,99,235,.45);
+}
+
+/* ================= SECTION ================= */
+
+.section-space{
+  padding:100px 8%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.section-title span{
+  display:inline-block;
+
+  padding:10px 22px;
+  border-radius:30px;
+
+  background:rgba(59,130,246,.15);
+
+  color:var(--ds-sky-400);
+  font-weight:600;
+
+  margin-bottom:20px;
+
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.section-title h2{
+  font-size:2.7rem;
+  margin-bottom:20px;
+  color:white;
+}
+
+.section-title p{
+  max-width:700px;
+  margin:auto;
+  line-height:1.9;
+  color:#dbeafe;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:start;
+}
+
+.about-image{
+  height:100%;
+  display:flex;
+  align-items:flex-start;
+}
+
+.about-image img{
+  width:100%;
+
+  max-height:720px;
+
+  object-fit:cover;
+
+  border-radius:28px;
+
+  box-shadow:
+  0 20px 50px rgba(0,0,0,.25);
+}
+
+.about-badge{
+  position:absolute;
+  bottom:25px;
+  left:25px;
+
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);
+
+  padding:14px 24px;
+  border-radius:18px;
+
+  font-weight:600;
+
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  color:white;
+}
+
+.about-badge i{
+  color:var(--ds-sky-400);
+}
+
+.about-text h3{
+  font-size:2rem;
+  margin-bottom:25px;
+  color:white;
+}
+
+.about-text p{
+  color:#dbeafe;
+  line-height:2;
+  margin-bottom:25px;
+}
+
+.about-info{
+  margin-top:35px;
+  display:grid;
+  gap:20px;
+}
+
+.info-item{
+  display:flex;
+  align-items:center;
+  gap:18px;
+
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);
+
+  padding:18px 22px;
+  border-radius:18px;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  color:white;
+}
+
+.info-item i{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--ds-blue-600),
+    var(--ds-blue-600)
+  );
+
+  color:white;
+  font-size:1.1rem;
+}
+
+/* ================= CARD SECTION ================= */
+
+.card-section{
+  padding:30px 8% 80px;
+}
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:30px;
+}
+
+.section-heading i{
+  width:60px;
+  height:60px;
+  border-radius:18px;
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--ds-blue-600),
+    #1e40af
+  );
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  color:white;
+  font-size:1.3rem;
+
+  box-shadow:
+  0 10px 25px rgba(37,99,235,.3);
+}
+
+.section-heading h2{
+  font-size:2rem;
+  color:white;
+  margin:0;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrapper{
+  overflow-x:auto;
+
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);
+
+  border-radius:24px;
+  padding:25px;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+  0 10px 35px rgba(0,0,0,.15);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+table tr{
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+table tr:last-child{
+  border:none;
+}
+
+table th{
+  width:35%;
+  text-align:left;
+
+  padding:20px;
+
+  color:var(--ds-sky-400);
+
+  background:rgba(255,255,255,.05);
+
+  font-weight:700;
+}
+
+table td{
+  padding:20px;
+  color:#dbeafe;
+  line-height:1.8;
+}
+
+/* ================= CONTENT BOX ================= */
+
+.content-box{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);
+
+  padding:40px;
+  border-radius:24px;
+
+  line-height:2;
+  color:#dbeafe;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+  0 10px 35px rgba(0,0,0,.15);
+}
+
+/* ================= VISI MISI ================= */
+
+.visi-misi-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(300px,1fr));
+
+  gap:30px;
+}
+
+.vm-card{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);
+
+  padding:35px;
+  border-radius:28px;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+  0 10px 35px rgba(0,0,0,.15);
+
+  transition:.4s;
+}
+
+.vm-card:hover{
+  transform:translateY(-8px);
+}
+
+.vm-title{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:25px;
+}
+
+.vm-title i{
+  width:55px;
+  height:55px;
+  border-radius:16px;
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--ds-blue-600),
+    var(--ds-blue-600)
+  );
+
+  color:white;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:1.2rem;
+}
+
+.vm-title h3{
+  margin:0;
+  color:white;
+  font-size:1.5rem;
+}
+
+.vm-card p,
+.vm-card li,
+#misiText{
+  color:#dbeafe;
+  line-height:2;
+}
+
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:var(--ds-navy-900);
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--ds-blue-600);
+  border-radius:20px;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+/* ================= LAPTOP ================= */
+
+@media(max-width:1200px){
+
+  .hero h1{
+    font-size:3.2rem;
+  }
+
+  .section-title h2{
+    font-size:2.3rem;
+  }
+
+  .about{
+    gap:40px;
+  }
+
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width:992px){
+
+  .hero{
+    height:auto;
+    padding:120px 0;
+  }
+
+  .hero h1{
+    font-size:2.8rem;
+    line-height:1.3;
+  }
+
+  .hero p{
+    font-size:1rem;
+    line-height:1.8;
+  }
+
+  .section-space{
+    padding:80px 6%;
+  }
+
+  .card-section{
+    padding:20px 6% 70px;
+  }
+
+  .section-title{
+    margin-bottom:50px;
+  }
+
+  .section-title h2{
+    font-size:2.1rem;
+  }
+
+  .about{
+    grid-template-columns:1fr;
+  }
+
+  .about-image{
+    order:-1;
+  }
+
+  .about-image img{
+    max-height:500px;
+  }
+
+  .about-text h3{
+    font-size:1.8rem;
+  }
+
+  .section-heading{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
+
+  .section-heading h2{
+    font-size:1.7rem;
+  }
+
+  table th{
+    width:40%;
+  }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+  body{
+    overflow-x:hidden;
+  }
+
+  .hero{
+    padding:100px 20px;
+    min-height:auto;
+  }
+
+  .hero-content{
+    width:100%;
+  }
+
+  .hero-tag{
+    font-size:.85rem;
+    padding:10px 18px;
+    gap:8px;
+  }
+
+  .hero h1{
+    font-size:2.2rem;
+    letter-spacing:1px;
+  }
+
+  .hero p{
+    font-size:.95rem;
+    line-height:1.8;
+    margin-top:20px;
+  }
+
+  .hero-btn{
+    margin-top:30px;
+  }
+
+  .hero-btn a{
+    padding:14px 26px;
+    font-size:.95rem;
+  }
+
+  .section-space{
+    padding:70px 5%;
+  }
+
+  .card-section{
+    padding:20px 5% 60px;
+  }
+
+  .section-title span{
+    font-size:.85rem;
+    padding:8px 18px;
+  }
+
+  .section-title h2{
+    font-size:1.9rem;
+    line-height:1.4;
+  }
+
+  .section-title p{
+    font-size:.95rem;
+    line-height:1.8;
+  }
+
+  .about{
+    gap:35px;
+  }
+
+  .about-image img{
+    border-radius:22px;
+    max-height:400px;
+  }
+
+  .about-text h3{
+    font-size:1.5rem;
+    line-height:1.5;
+  }
+
+  .about-text p{
+    font-size:.95rem;
+    line-height:1.9;
+  }
+
+  .info-item{
+    padding:16px;
+    gap:15px;
+    border-radius:16px;
+  }
+
+  .info-item i{
+    width:45px;
+    height:45px;
+    font-size:1rem;
+  }
+
+  .section-heading i{
+    width:52px;
+    height:52px;
+    font-size:1.1rem;
+  }
+
+  .section-heading h2{
+    font-size:1.5rem;
+  }
+
+  .table-wrapper{
+    padding:15px;
+    border-radius:20px;
+  }
+
+  table th,
+  table td{
+    padding:14px;
+    font-size:.92rem;
+  }
+
+  table th{
+    width:45%;
+  }
+
+  .content-box{
+    padding:28px 22px;
+    border-radius:20px;
+    font-size:.95rem;
+    line-height:1.9;
+  }
+
+  .visi-misi-grid{
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+
+  .vm-card{
+    padding:28px 24px;
+    border-radius:22px;
+  }
+
+  .vm-title{
+    gap:14px;
+  }
+
+  .vm-title i{
+    width:50px;
+    height:50px;
+    border-radius:14px;
+    font-size:1rem;
+  }
+
+  .vm-title h3{
+    font-size:1.3rem;
+  }
+
+}
+
+/* ================= MOBILE KECIL ================= */
+
+@media(max-width:480px){
+
+  .hero{
+    padding:90px 18px;
+  }
+
+  .hero h1{
+    font-size:1.8rem;
+  }
+
+  .hero p{
+    font-size:.9rem;
+  }
+
+  .hero-btn a{
+    width:100%;
+    justify-content:center;
+    padding:14px 20px;
+  }
+
+  .section-title h2{
+    font-size:1.6rem;
+  }
+
+  .about-text h3{
+    font-size:1.3rem;
+  }
+
+  .section-heading{
+    gap:12px;
+  }
+
+  .section-heading h2{
+    font-size:1.3rem;
+  }
+
+  .table-wrapper{
+    padding:10px;
+  }
+
+  table th,
+  table td{
+    padding:12px;
+    font-size:.85rem;
+  }
+
+  .content-box{
+    padding:22px 18px;
+    font-size:.9rem;
+  }
+
+  .vm-card{
+    padding:24px 18px;
+  }
+
+  .vm-title h3{
+    font-size:1.15rem;
+  }
+
+}

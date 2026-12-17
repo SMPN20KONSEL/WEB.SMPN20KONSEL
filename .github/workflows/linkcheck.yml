@@ -1,0 +1,27 @@
+name: Cek tautan rusak
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * 1"    # Senin 01:00 UTC
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Periksa tautan di HTML
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 20
+            --accept 200,204,206,301,302,403,429
+            --exclude-path _archive --exclude-path assets/vendor
+            --exclude 'wa\.me' --exclude 'facebook\.com' --exclude 'instagram\.com' --exclude 'tiktok\.com'
+            --root-dir ${{ github.workspace }}
+            './*.html' './components/*.html' './admin/*.html'
+          fail: true

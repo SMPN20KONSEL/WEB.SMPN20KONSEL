@@ -17,6 +17,11 @@
 <title id="pageTitle">
   Berita Sekolah | SMP Negeri 20 Konawe Selatan
 </title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b48ac">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <meta
   id="metaDescription"
@@ -163,30 +168,30 @@
 
 <link
   rel="stylesheet"
-  href="assets/css/global.css"
+  href="assets/css/base/global.css"
 >
 
 <link
   rel="stylesheet"
-  href="assets/css/header-footer.css"
+  href="assets/css/components/header-footer.css"
 >
 
 <link
   rel="stylesheet"
-  href="assets/css/detail_berrita.css"
+  href="assets/css/pages/detail-berita.css"
 >
 
-  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/base/fonts.css" />
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
-  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/base/design-system.css" />
   <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
-  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/js/core/aos-global.js"></script>
   <script src="assets/vendor/gsap/gsap.min.js" defer></script>
   <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
   <script src="assets/vendor/motion/motion.min.js" defer></script>
-  <script src="assets/js/motion-system.js" defer></script>
-  <script src="assets/js/site-core.js" defer></script>
+  <script src="assets/js/core/motion-system.js" defer></script>
+  <script src="assets/js/core/site-core.js" defer></script>
 </head>
 
 <body>
@@ -228,7 +233,7 @@
       <div class="circle1"></div>
       <div class="circle2"></div>
 
-      <img
+      <img width="295" height="244"
         id="gambarBerita"
         src="image/logo.png"
         alt="Berita SMP Negeri 20 Konawe Selatan"
@@ -421,7 +426,7 @@
 
 <script
   type="module"
-  src="assets/js/include.js">
+  src="assets/js/core/include.js">
 </script>
 
 
@@ -431,29 +436,8 @@
 
 <script type="module">
 
-import { db }
-from "./assets/js/firebase.js";
-
-import {
-
-  doc,
-  getDoc,
-
-  addDoc,
-  collection,
-
-  query,
-  where,
-
-  onSnapshot,
-  serverTimestamp,
-
-  getDocs,
-  orderBy
-
-}
-from
-"https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+import { getBerita, listBerita } from "./assets/js/data/berita.repo.js";
+import { tambahKomentar, listKomentarBerita, stamp } from "./assets/js/data/komentar.repo.js";
 
 
 /* =====================================================
@@ -899,20 +883,9 @@ async function loadBerita(){
 
   try{
 
-    const beritaRef =
-      doc(
-        db,
-        "berita",
-        id
-      );
+    const data = await getBerita(id);
 
-    const beritaSnap =
-      await getDoc(
-        beritaRef
-      );
-
-
-    if(!beritaSnap.exists()){
+    if(!data){
 
       document.body.innerHTML = `
 
@@ -945,8 +918,7 @@ async function loadBerita(){
     }
 
 
-    const data =
-      beritaSnap.data();
+    
 
 
     /* UPDATE SEO */
@@ -1220,29 +1192,13 @@ btnKirim.addEventListener(
         "Mengirim...";
 
 
-      await addDoc(
-
-        collection(
-          db,
-          "komentar"
-        ),
-
-        {
-
-          beritaId:id,
-
-          nama,
-
-          email,
-
-          pesan,
-
-          createdAt:
-            serverTimestamp()
-
-        }
-
-      );
+      await tambahKomentar({
+        beritaId:id,
+        nama,
+        email,
+        pesan,
+        createdAt: stamp()
+      });
 
 
       alert(
@@ -1263,6 +1219,9 @@ btnKirim.addEventListener(
       document
         .getElementById("pesan")
         .value = "";
+
+      await tampilKomentar();
+
 
 
     }catch(error){
@@ -1290,7 +1249,7 @@ btnKirim.addEventListener(
    TAMPIL KOMENTAR
 ===================================================== */
 
-function tampilKomentar(){
+async function tampilKomentar(){
 
   const listKomentar =
     document.getElementById(
@@ -1302,33 +1261,14 @@ function tampilKomentar(){
     "<p>Memuat komentar...</p>";
 
 
-  const q =
-    query(
+  try{
 
-      collection(
-        db,
-        "komentar"
-      ),
+    const list = await listKomentarBerita(id);
 
-      where(
-        "beritaId",
-        "==",
-        id
-      )
+    listKomentar.innerHTML =
+      "";
 
-    );
-
-
-  onSnapshot(
-    q,
-
-    snapshot=>{
-
-      listKomentar.innerHTML =
-        "";
-
-
-      if(snapshot.empty){
+    if(list.length === 0){
 
         listKomentar.innerHTML =
           "<p>Belum ada komentar</p>";
@@ -1338,18 +1278,7 @@ function tampilKomentar(){
       }
 
 
-      const list = [];
-
-
-      snapshot.forEach(
-        docSnap=>{
-
-          list.push(
-            docSnap.data()
-          );
-
-        }
-      );
+      
 
 
       list.sort(
@@ -1414,9 +1343,7 @@ function tampilKomentar(){
         }
       );
 
-    },
-
-    error=>{
+  }catch(error){
 
       console.error(error);
 
@@ -1428,9 +1355,7 @@ function tampilKomentar(){
 
       `;
 
-    }
-
-  );
+  }
 
 }
 
@@ -1454,47 +1379,10 @@ async function loadPopularPost(){
 
   try{
 
-    const q =
-      query(
-
-        collection(
-          db,
-          "berita"
-        ),
-
-        orderBy(
-          "tanggal",
-          "desc"
-        )
-
-      );
-
-
-    const snapshot =
-      await getDocs(q);
-
-
-    const berita = [];
-
-
-    snapshot.forEach(
-      docSnap=>{
-
-        if(docSnap.id !== id){
-
-          berita.push({
-
-            id:
-              docSnap.id,
-
-            ...docSnap.data()
-
-          });
-
-        }
-
-      }
-    );
+    /* 20 berita terbaru saja (limit 20) + cache; berita yang sedang dibuka dikeluarkan */
+    const berita = (
+      await listBerita({ orderBy: ["tanggal", "desc"], max: 20 })
+    ).filter((item) => item.id !== id);
 
 
     if(

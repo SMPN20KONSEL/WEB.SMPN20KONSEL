@@ -1,0 +1,127 @@
+/* ================= GLOBAL ================= */
+
+/* ================= MAIN ================= */
+.main{
+  margin-left:260px;
+  width:100%;
+  padding:20px;
+}
+
+/* ================= CARD ================= */
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* ================= FORM ================= */
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  outline:none;
+  font-size:14px;
+}
+
+input:focus, select:focus{
+  border-color:var(--ds-blue-600);
+}
+
+/* ================= BUTTON ================= */
+button{
+  padding:10px 14px;
+  border:0;
+  border-radius:8px;
+  cursor:pointer;
+  color:white;
+  font-weight:bold;
+}
+
+.btn-save{
+  background:#16a34a;
+}
+
+.btn-danger{
+  background:#dc2626;
+}
+
+/* ================= FOTO ================= */
+.foto{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #eee;
+}
+
+/* ================= TABLE ================= */
+.table-card{
+  overflow:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  min-width:700px;
+}
+
+th, td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  font-size:14px;
+  text-align:left;
+}
+
+th{
+  background:#f3f4f6;
+}
+
+/* ================= DROPDOWN ================= */
+.dropdown-box{
+  display:none;
+  position:absolute;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:8px;
+  max-height:200px;
+  overflow:auto;
+  width:100%;
+  z-index:999;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.dropdown-item{
+  padding:10px;
+  cursor:pointer;
+}
+
+.dropdown-item:hover{
+  background:#f3f4f6;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+
+  body{
+    flex-direction:column;
+  }
+
+.main{
+    margin-left:0;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+}

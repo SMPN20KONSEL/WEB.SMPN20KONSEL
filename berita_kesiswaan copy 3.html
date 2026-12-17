@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 <title>Detail Berita Sekolah</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b48ac">
+  <meta name="description" content="Detail berita kesiswaan SMP Negeri 20 Konawe Selatan.">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- FONT AWESOME -->
   <!-- CSS GLOBAL --><!-- CSS -->
-<link rel="stylesheet" href="assets/css/global.css">
-<link rel="stylesheet" href="assets/css/header-footer.css">
+<link rel="stylesheet" href="assets/css/base/global.css">
+<link rel="stylesheet" href="assets/css/components/header-footer.css">
 <style>
 
 /* ================= GLOBAL ================= */
@@ -542,18 +548,18 @@ body{
 }
 
 </style>
-  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/base/fonts.css" />
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
   <style>.hero-image{overflow:hidden}@media(max-width:900px){.content{flex-direction:column}.content>*{min-width:0;max-width:100%}.content .sidebar{width:100%;flex:none}}</style>
-<link rel="stylesheet" href="assets/css/design-system.css" />
+<link rel="stylesheet" href="assets/css/base/design-system.css" />
   <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
-  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/js/core/aos-global.js"></script>
   <script src="assets/vendor/gsap/gsap.min.js" defer></script>
   <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
   <script src="assets/vendor/motion/motion.min.js" defer></script>
-  <script src="assets/js/motion-system.js" defer></script>
-  <script src="assets/js/site-core.js" defer></script>
+  <script src="assets/js/core/motion-system.js" defer></script>
+  <script src="assets/js/core/site-core.js" defer></script>
 </head>
 <body>
 
@@ -577,7 +583,7 @@ body{
       <div class="circle1"></div>
       <div class="circle2"></div>
 
-      <img src="image/pramuka1.jpg">
+      <img alt="Kegiatan Pramuka siswa" width="1600" height="720" src="image/pramuka1.jpg">
 
       <div class="square"></div>
       <div class="dot"></div>
@@ -606,7 +612,7 @@ body{
 
     <p>“Melalui Pramuka, siswa belajar menjadi pribadi yang disiplin, mandiri, bertanggung jawab, dan mampu bekerja sama dengan baik. Nilai-nilai ini sangat penting dalam kehidupan sehari-hari,” ujarnya.</p>
 
-    <img src="image/pramuka.jpg">
+    <img alt="Kegiatan Pramuka siswa" width="1224" height="1224" loading="lazy" decoding="async" src="image/pramuka.jpg">
 
     <p>Selain latihan rutin di sekolah, anggota Pramuka juga sering mengikuti berbagai kegiatan seperti perkemahan, bakti sosial, lomba kepramukaan, dan kegiatan peduli lingkungan.</p>
 
@@ -668,7 +674,7 @@ body{
     <h4>Popular Post</h4>
 
     <div class="popular-post">
-      <img src="image/prestasi_siswa.jpg">
+      <img alt="Siswa berprestasi" width="1280" height="960" loading="lazy" decoding="async" src="image/prestasi_siswa.jpg">
       <div>
         <h5>Prestasi Siswa dalam Kegiatan Sekolah</h5>
         <span>May 27, 2026</span>
@@ -676,7 +682,7 @@ body{
     </div>
 
     <div class="popular-post">
-      <img src="image/ujian_cbt.jpg">
+      <img alt="Siswa mengikuti ujian berbasis komputer" width="1280" height="720" loading="lazy" decoding="async" src="image/ujian_cbt.jpg">
       <div>
         <h5>Pelaksanaan Ujian CBT SMPN 20 Konawe Selatan</h5>
         <span>May 27, 2026</span>
@@ -689,18 +695,11 @@ body{
 
 <div id="footer"></div>
 
-<script type="module" src="assets/js/include.js"></script>
+<script type="module" src="assets/js/core/include.js"></script>
 <script type="module">
 
-import { db } from "./assets/js/firebase.js";
-
-import {
-  getFirestore,
-  collection,
-  doc,
-  setDoc,
-  getDocs
-} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+import { simpanPengunjung, pagerPengunjung } from "./assets/js/data/pengunjung.repo.js";
+import { createLoadMore } from "./assets/js/core/load-more.js";
 
 
 /* =========================
@@ -723,15 +722,11 @@ btnKirim.addEventListener("click", async () => {
   try{
 
     // dokumen = email
-    const refDoc = doc(db, "pengunjung", email);
-
-    await setDoc(refDoc, {
-
+    await simpanPengunjung(email, {
       nama: nama,
       email: email,
       pesan: pesan,
       waktu: new Date()
-
     });
 
     alert("Komentar berhasil dikirim");
@@ -755,36 +750,42 @@ btnKirim.addEventListener("click", async () => {
    TAMPILKAN KOMENTAR
 ========================= */
 
+let pagerKomentar = null;
+let muatKomentar = null;
+
+function itemKomentar(data){
+  return `
+    <div class="komentar-item">
+      <h5>${data.nama}</h5>
+      <small>${data.email}</small>
+      <p>${data.pesan}</p>
+    </div>
+  `;
+}
+
+/* 20 komentar terbaru per halaman (limit + startAfter) + tombol Muat Lagi */
 async function tampilKomentar(){
 
   const listKomentar =
   document.getElementById("listKomentar");
 
+  if(!muatKomentar){
+    muatKomentar = createLoadMore(listKomentar, async () => {
+      const rows = await pagerKomentar.next();
+      rows.forEach((d) => { listKomentar.innerHTML += itemKomentar(d); });
+      muatKomentar.show(!pagerKomentar.done);
+    });
+  }
+
   listKomentar.innerHTML = "";
 
-  const querySnapshot =
-  await getDocs(collection(db, "pengunjung"));
+  pagerKomentar = pagerPengunjung({ size: 20, orderBy: ["waktu", "desc"] });
 
-  querySnapshot.forEach((doc) => {
+  const rows = await pagerKomentar.next();
 
-    const data = doc.data();
+  rows.forEach((d) => { listKomentar.innerHTML += itemKomentar(d); });
 
-    listKomentar.innerHTML += `
-
-      <div class="komentar-item">
-
-        <h5>${data.nama}</h5>
-
-        <small>${data.email}</small>
-
-        <p>${data.pesan}</p>
-
-      </div>
-
-    `;
-
-  });
-
+  muatKomentar.show(!pagerKomentar.done);
 }
 
 tampilKomentar();

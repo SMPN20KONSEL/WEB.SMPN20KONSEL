@@ -1,0 +1,25 @@
+name: Lighthouse
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * 1"    # Senin 02:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://smpn20konsel.github.io/WEB.SMPN20KONSEL/
+            https://smpn20konsel.github.io/WEB.SMPN20KONSEL/berita.html
+            https://smpn20konsel.github.io/WEB.SMPN20KONSEL/profil.html
+            https://smpn20konsel.github.io/WEB.SMPN20KONSEL/data_siswa.html
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+          runs: 2

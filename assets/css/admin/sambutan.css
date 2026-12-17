@@ -1,0 +1,15 @@
+body{
+  font-family:var(--ds-font);
+  padding:20px;
+}
+
+textarea{
+  width:100%;
+  height:200px;
+  padding:10px;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 20px;
+}

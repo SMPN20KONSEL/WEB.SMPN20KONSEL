@@ -1,0 +1,39 @@
+name: Backup Firestore (mingguan)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 18 * * 0"   # Minggu 18:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install firebase-admin
+      - name: Ekspor koleksi
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node tools/backup-firestore.js
+      # Artifact repo publik dapat diunduh pengguna GitHub lain, sedangkan cadangan memuat data siswa.
+      # Karena itu WAJIB dienkripsi. Buat secret BACKUP_PASSPHRASE di Settings > Secrets.
+      - name: Enkripsi
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          test -n "$BACKUP_PASSPHRASE" || { echo "Secret BACKUP_PASSPHRASE belum dibuat"; exit 1; }
+          tar czf backup.tar.gz backup
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in backup.tar.gz -out backup.tar.gz.enc -pass env:BACKUP_PASSPHRASE
+          rm -rf backup backup.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firestore-backup-${{ github.run_number }}
+          path: backup.tar.gz.enc
+          retention-days: 60
+      # Cara memulihkan: openssl enc -d -aes-256-cbc -pbkdf2 -in backup.tar.gz.enc -out backup.tar.gz -pass pass:PASSPHRASE

@@ -8,6 +8,11 @@
   >
 
   <title>Profil Sekolah | SMP Negeri 20 Konawe Selatan</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b48ac">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <meta
     name="description"
@@ -115,25 +120,25 @@
 
   <link
     rel="stylesheet"
-    href="assets/css/header-footer.css"
+    href="assets/css/components/header-footer.css"
   />
 
   <link
     rel="stylesheet"
-    href="assets/css/profil.css"
+    href="assets/css/pages/profil.css"
   />
 
-  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/base/fonts.css" />
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
-  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/base/design-system.css" />
   <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
-  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/js/core/aos-global.js"></script>
   <script src="assets/vendor/gsap/gsap.min.js" defer></script>
   <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
   <script src="assets/vendor/motion/motion.min.js" defer></script>
-  <script src="assets/js/motion-system.js" defer></script>
-  <script src="assets/js/site-core.js" defer></script>
+  <script src="assets/js/core/motion-system.js" defer></script>
+  <script src="assets/js/core/site-core.js" defer></script>
 </head>
 
 <body>
@@ -181,7 +186,7 @@
   <div class="about">
 
     <div class="about-image">
-      <img src="image/Profil SMP.jpg" alt="Profil Sekolah">
+      <img width="900" height="1600" src="image/Profil SMP.jpg" alt="Profil Sekolah">
 
       <div class="about-badge">
         <i class="fas fa-graduation-cap"></i>
@@ -416,7 +421,7 @@
 <div id="footer"></div>
 
 <!-- ================= JS ================= -->
-<script type="module" src="assets/js/include.js"></script>
-<script type="module" src="assets/js/profil.js"></script>
+<script type="module" src="assets/js/core/include.js"></script>
+<script type="module" src="assets/js/pages/profil.js"></script>
 </body>
 </html>

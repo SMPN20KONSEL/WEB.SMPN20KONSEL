@@ -1,0 +1,208 @@
+/* ================= MAIN ================= */
+
+.main{
+  margin-left:260px;
+  width:100%;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+  background:white;
+  padding:18px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.header h2{
+  font-size:22px;
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+  padding:25px;
+}
+
+/* ================= MAIN CARD ================= */
+
+.main-card{
+  background:white;
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 2px 15px rgba(0,0,0,.05);
+}
+
+/* ================= HEADER CARD ================= */
+
+.main-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.foto-sekolah{
+  width:120px;
+  height:120px;
+  border-radius:15px;
+  object-fit:cover;
+  border:4px solid var(--ds-blue-600);
+}
+
+.main-header h1{
+  font-size:28px;
+  margin-bottom:5px;
+}
+
+.main-header p{
+  color:#666;
+}
+
+/* ================= CARD SECTION ================= */
+
+.card-section{
+  background:#f9fafb;
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:25px;
+  border:1px solid #eee;
+}
+
+.section-title{
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:20px;
+  color:#111827;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrap{
+  overflow:auto;
+}
+
+.profil-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.profil-table th,
+.profil-table td{
+  padding:14px;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.profil-table th{
+  width:280px;
+  background:#f3f4f6;
+  text-align:left;
+}
+
+/* ================= INPUT ================= */
+
+.edit-input{
+  width:100%;
+  padding:10px;
+  border:1px solid #d1d5db;
+  border-radius:10px;
+  display:none;
+  outline:none;
+}
+
+textarea.edit-input{
+  min-height:120px;
+  resize:vertical;
+}
+
+.edit-input:focus{
+  border-color:var(--ds-blue-600);
+}
+
+/* ================= BUTTON ================= */
+
+.btn-edit,
+.btn-save{
+  padding:12px 18px;
+  border:none;
+  border-radius:10px;
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.btn-edit{
+  background:var(--ds-blue-600);
+}
+
+.btn-save{
+  background:#16a34a;
+  display:none;
+}
+
+.save-area{
+  text-align:right;
+}
+
+/* ================= CONTENT ================= */
+
+.visi-box,
+.misi-box,
+.sejarah-box,
+.tujuan-box{
+  margin-top:15px;
+}
+
+.visi-box h3,
+.misi-box h3,
+.sejarah-box h3,
+.tujuan-box h3{
+  margin-bottom:10px;
+  color:#111827;
+}
+
+.view{
+  line-height:1.8;
+}
+.sejarah-box .view,
+.visi-box .view,
+.misi-box .view,
+.tujuan-box .view{
+  white-space:pre-line;
+}
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+  body{
+    flex-direction:column;
+  }
+
+.main{
+    margin-left:0;
+  }
+
+  .header-left{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .main-header{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+}

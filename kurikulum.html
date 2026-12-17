@@ -19,6 +19,11 @@
   <title>
     Kurikulum | SMP Negeri 20 Konawe Selatan
   </title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b48ac">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <meta
     name="description"
@@ -111,27 +116,27 @@
 
   <link
     rel="stylesheet"
-    href="assets/css/global.css">
+    href="assets/css/base/global.css">
 
   <link
     rel="stylesheet"
-    href="assets/css/header-footer.css">
+    href="assets/css/components/header-footer.css">
 
   <link
     rel="stylesheet"
-    href="assets/css/kurikulum.css">
+    href="assets/css/pages/kurikulum.css">
 
-  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/base/fonts.css" />
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
-  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/base/design-system.css" />
   <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
-  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/js/core/aos-global.js"></script>
   <script src="assets/vendor/gsap/gsap.min.js" defer></script>
   <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
   <script src="assets/vendor/motion/motion.min.js" defer></script>
-  <script src="assets/js/motion-system.js" defer></script>
-  <script src="assets/js/site-core.js" defer></script>
+  <script src="assets/js/core/motion-system.js" defer></script>
+  <script src="assets/js/core/site-core.js" defer></script>
 </head>
 
 <body>
@@ -170,7 +175,7 @@
 
     <div class="about">
 
-      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200">
+      <img alt="" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200">
 
       <div class="about-text">
 
@@ -421,7 +426,7 @@ SECTION GURU
     <div class="contact-body">
 
       <!-- FOTO -->
-      <img
+      <img width="225" height="225"
         id="fotoKepala"
         src="image/default.png"
         alt="Foto Kepala Kurikulum"
@@ -461,24 +466,13 @@ SECTION GURU
 <div id="footer"></div>
 
 <!-- JS -->
-<script type="module" src="assets/js/include.js"></script>
-<script type="module" src="assets/js/kurikulum.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script type="module" src="assets/js/core/include.js"></script>
+<script type="module" src="assets/js/pages/kurikulum.js"></script>
+<!-- html2pdf tidak dipakai di halaman ini; dimuat saat dibutuhkan lewat core/lazy-libs.js -->
 
 <script type="module">
 
-import { db }
-from "./assets/js/firebase.js";
-
-import {
-
-collection,
-getDocs,
-doc,
-getDoc
-
-}
-from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+import { listJadwal, getMasterData } from "./assets/js/data/jadwal.repo.js";
 
 /* =========================
 ELEMENT
@@ -504,39 +498,21 @@ async function loadMasterData(){
 
 /* MAPEL */
 
-const mapelRef =
-doc(
-db,
-"master_data",
-"mapel"
-);
+const mapelDoc = await getMasterData("mapel");
 
-const mapelSnap =
-await getDoc(mapelRef);
+if(mapelDoc){
 
-if(mapelSnap.exists()){
-
-mapelData =
-mapelSnap.data();
+mapelData = mapelDoc;
 
 }
 
 /* GURU */
 
-const guruRef =
-doc(
-db,
-"master_data",
-"guru"
-);
+const guruDoc = await getMasterData("guru");
 
-const guruSnap =
-await getDoc(guruRef);
+if(guruDoc){
 
-if(guruSnap.exists()){
-
-guruData =
-guruSnap.data();
+guruData = guruDoc;
 
 }
 
@@ -684,18 +660,7 @@ Loading...
 
 try{
 
-const querySnapshot =
-await getDocs(
-collection(db,"jadwal")
-);
-
-const allData = [];
-
-querySnapshot.forEach((item)=>{
-
-allData.push(item.data());
-
-});
+const allData = (await listJadwal()).map(({ id, ...isi }) => isi);
 
 /* SORT MANUAL */
 
@@ -840,12 +805,7 @@ await loadJadwal();
 
 <script type="module">
 
-import { db } from "./assets/js/firebase.js";
-
-import {
-  collection,
-  getDocs
-} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+import { listGuru } from "./assets/js/data/guru.repo.js";
 
 /* =========================
 ELEMENT
@@ -875,18 +835,7 @@ async function loadGuru(){
 
   try{
 
-    const snapshot =
-    await getDocs(
-      collection(db,"guru")
-    );
-
-    let dataGuru = [];
-
-    snapshot.forEach((doc)=>{
-
-      dataGuru.push(doc.data());
-
-    });
+    let dataGuru = (await listGuru()).map(({ id, ...isi }) => isi);
 
     /* =========================
     ACAK DATA

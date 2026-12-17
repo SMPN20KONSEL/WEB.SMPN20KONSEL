@@ -1,21 +1,18 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<style id="auth-pending">html:not(.auth-ok) body{visibility:hidden}</style>
 <meta charset="UTF-8">
 <title>Statistik</title>
 <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="../assets/css/admin.css"> 
+  <link rel="stylesheet" href="../assets/css/admin/admin.css"> 
 
-<style>
-body{
-  display:none;
-}
-</style>
+<link rel="stylesheet" href="../assets/css/admin/statistik.css">
 
 <script type="module"
-src="../assets/js/auth-guard.js">
+src="../assets/js/core/auth-guard.js">
 </script>
-<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/base/fonts.css">
 </head>
 <body>
  <div id="sidebar"></div>
@@ -27,29 +24,7 @@ src="../assets/js/auth-guard.js">
 
 <button onclick="sync()">Sync Statistik</button>
 
-<script type="module">
-import { getGuru, getSiswa, setStatistik } from "../assets/js/services.js";
-
-async function load(){
-  guru.innerText = (await getGuru()).length;
-  siswa.innerText = (await getSiswa()).length;
-}
-
-window.sync = async () => {
-  const g = await getGuru();
-  const s = await getSiswa();
-
-  await setStatistik({
-    guru: g.length,
-    siswa: s.length,
-    alumni: 840
-  });
-
-  alert("Statistik updated");
-};
-
-load();
-</script>
- <script type="module" src="../assets/js/sidebar.js"></script>
+<script type="module" src="../assets/js/admin/statistik.js"></script>
+ <script type="module" src="../assets/js/admin/sidebar.js"></script>
 </body>
 </html>

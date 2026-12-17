@@ -22,6 +22,11 @@
   <title>
     SMP Negeri 20 Konawe Selatan | Website Resmi
   </title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b48ac">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <meta
     name="description"
@@ -124,21 +129,21 @@
        CSS
   ========================== -->
 
-  <link rel="stylesheet" href="assets/css/header-footer.css" />
-  <link rel="stylesheet" href="assets/css/index.css" />
-  <link rel="stylesheet" href="assets/css/kelulusan.css" />
+  <link rel="stylesheet" href="assets/css/components/header-footer.css" />
+  <link rel="stylesheet" href="assets/css/pages/index.css" />
+  <link rel="stylesheet" href="assets/css/pages/kelulusan.css" />
 
-  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/base/fonts.css" />
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
-  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/base/design-system.css" />
   <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
-  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/js/core/aos-global.js"></script>
   <script src="assets/vendor/gsap/gsap.min.js" defer></script>
   <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
   <script src="assets/vendor/motion/motion.min.js" defer></script>
-  <script src="assets/js/motion-system.js" defer></script>
-  <script src="assets/js/site-core.js" defer></script>
+  <script src="assets/js/core/motion-system.js" defer></script>
+  <script src="assets/js/core/site-core.js" defer></script>
 </head>
 
 <body>
@@ -161,7 +166,7 @@
       <!-- SLIDE 1 -->
       <div class="slide active">
 
-        <img
+        <img width="1280" height="960"
           src="image/guru.jpeg"
           alt="Kegiatan SMP Negeri 20 Konawe Selatan"
           fetchpriority="high"
@@ -191,7 +196,7 @@
       <!-- SLIDE 2 -->
       <div class="slide">
 
-        <img
+        <img width="1280" height="960"
           src="image/1.jpg"
           alt="Gedung Sekolah"
           loading="lazy"
@@ -221,7 +226,7 @@
       <!-- SLIDE 3 -->
       <div class="slide">
 
-        <img
+        <img width="1280" height="960"
           src="image/upacara.jpg"
           alt="Upacara Sekolah"
           loading="lazy"
@@ -251,7 +256,7 @@
       <!-- SLIDE 4 -->
       <div class="slide">
 
-        <img
+        <img width="1280" height="960"
           src="image/laboratorium.jpeg"
           alt="Laboratorium"
           loading="lazy"
@@ -281,7 +286,7 @@
       <!-- SLIDE 5 -->
       <div class="slide">
 
-        <img
+        <img width="1224" height="1224"
           src="image/pramuka.jpg"
           alt="Pramuka"
           loading="lazy"
@@ -413,7 +418,7 @@
       <!-- RIGHT -->
       <div class="spmb-right">
 
-        <img
+        <img width="1280" height="960"
           src="image/guru.jpeg"
           alt="Penerimaan Peserta Didik Baru SMP Negeri 20 Konawe Selatan"
           loading="lazy"
@@ -525,7 +530,7 @@
       <!-- RIGHT -->
       <div class="kelulusan-right">
 
-        <img
+        <img width="1280" height="960"
           id="v_image"
           src="image/guru.jpeg"
           alt="Pengumuman kelulusan siswa SMP Negeri 20 Konawe Selatan"
@@ -735,7 +740,7 @@
 
     <div class="sambutan-wrapper">
 
-      <img
+      <img width="959" height="1280"
         src="image/guru/I NYOMAN SUKANADA.jpeg"
         alt="Kepala Sekolah"
         class="foto-kepsek"
@@ -811,10 +816,11 @@
        SCRIPT
   ========================= -->
 
-  <script src="assets/js/include.js"></script>
-  <script type="module" src="assets/js/index.js"></script>
-  <script type="module" src="assets/js/kelulusan.js"></script>
-  <script type="module" src="assets/js/untukindex.js"></script>
+  <script src="assets/js/core/include.js"></script>
+  <script type="module" src="assets/js/pages/index.js"></script>
+  <script type="module" src="assets/js/pages/kelulusan.js"></script>
+  <script type="module" src="assets/js/pages/index-home.js"></script>
+  <script type="module" src="assets/js/pages/index-banner.js"></script>
 
 </body>
 </html>

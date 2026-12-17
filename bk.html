@@ -5,11 +5,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="SPMB SMPN 20 Konawe Selatan">
+<meta name="description" content="Layanan Bimbingan dan Konseling (BK) SMP Negeri 20 Konawe Selatan: guru BK, jadwal layanan, dan cara berkonsultasi.">
 <meta name="keywords" content="SPMB, PPDB, SMPN 20 Konawe Selatan">
 <meta name="author" content="SMPN 20 Konawe Selatan">
 
 <title>Bimbingan dan Konseling - SMPN 20 Konawe Selatan</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b48ac">
+  <link rel="canonical" href="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/bk.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SMP Negeri 20 Konawe Selatan">
+  <meta property="og:title" content="Bimbingan dan Konseling - SMPN 20 Konawe Selatan">
+  <meta property="og:description" content="SPMB SMPN 20 Konawe Selatan">
+  <meta property="og:url" content="https://smpn20konsel.github.io/WEB.SMPN20KONSEL/bk.html">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- FAVICON -->
 <link rel="icon" href="image/logo.png">
@@ -18,20 +29,20 @@
 <!-- GOOGLE FONT -->
 <!-- AOS -->
 <!-- CSS EXTERNAL -->
-<link rel="stylesheet" href="assets/css/header-footer.css">
-<link rel="stylesheet" href="assets/css/bk.css">
+<link rel="stylesheet" href="assets/css/components/header-footer.css">
+<link rel="stylesheet" href="assets/css/pages/bk.css">
 
-  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/base/fonts.css" />
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
-  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/base/design-system.css" />
   <script>document.documentElement.classList.add("m-pending");setTimeout(function(){document.documentElement.classList.remove("m-pending")},3000);</script>
-  <script src="assets/js/aos-global.js"></script>
+  <script src="assets/js/core/aos-global.js"></script>
   <script src="assets/vendor/gsap/gsap.min.js" defer></script>
   <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
   <script src="assets/vendor/motion/motion.min.js" defer></script>
-  <script src="assets/js/motion-system.js" defer></script>
-  <script src="assets/js/site-core.js" defer></script>
+  <script src="assets/js/core/motion-system.js" defer></script>
+  <script src="assets/js/core/site-core.js" defer></script>
 </head>
 <body>
 
@@ -90,7 +101,7 @@
 
   <div class="about-bk">
 
-    <img
+    <img width="1280" height="960"
       src="image/kesiswaan/1.jpg"
       alt="Bimbingan dan Konseling"
       loading="lazy"
@@ -574,7 +585,7 @@
 
             <div class="gambar">
 
-                <img
+                <img width="1224" height="1224"
                 src="image/kesiswaan/bk.jpg"
                 alt="Sosialisasi BK"
                 loading="lazy">
@@ -608,7 +619,7 @@
 
             <div class="gambar">
 
-                <img
+                <img width="1224" height="1224"
                 src="image/kesiswaan/bk.jpg"
                 alt="Konseling Kelompok"
                 loading="lazy">
@@ -643,7 +654,7 @@
 
             <div class="gambar">
 
-                <img
+                <img width="1224" height="1224"
                 src="image/kesiswaan/bk.jpg"
                 alt="Pembinaan Karakter"
                 loading="lazy">
@@ -677,7 +688,7 @@
 
             <div class="gambar">
 
-                <img
+                <img width="1224" height="1224"
                 src="image/kesiswaan/bk.jpg"
                 alt="Layanan Konseling Individu"
                 loading="lazy">
@@ -711,7 +722,7 @@
 
             <div class="gambar">
 
-                <img
+                <img width="1224" height="1224"
                 src="image/kesiswaan/bk.jpg"
                 alt="Bimbingan Belajar"
                 loading="lazy">
@@ -745,7 +756,7 @@
 
             <div class="gambar">
 
-                <img
+                <img width="1224" height="1224"
                 src="image/kesiswaan/bk.jpg"
                 alt="Pengembangan Karier"
                 loading="lazy">
@@ -956,7 +967,7 @@
 
     <div class="contact-body">
 
-      <img
+      <img width="225" height="225" loading="lazy" decoding="async"
       id="fotoKepala"
       src="image/default.png"
       alt="Guru BK"
@@ -1022,8 +1033,8 @@
 <footer id="footer"></footer>
 
 <!-- SCRIPT -->
-<script type="module" src="assets/js/include.js"></script>
-<script type="module" src="assets/js/bk.js"></script>
+<script type="module" src="assets/js/core/include.js"></script>
+<script type="module" src="assets/js/pages/bk.js"></script>
 
 <script>
 AOS.init({
@@ -1034,13 +1045,7 @@ AOS.init({
 
 <!-- FIREBASE PUBLIK SCRIPT -->
 <script type="module">
-import { db } from "./assets/js/firebase.js";
-
-import {
-  collection,
-  getDocs
-}
-from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+import { listJadwalBk } from "./assets/js/data/jadwalbk.repo.js";
 
 const tbody =
 document.getElementById("dataJadwal");
@@ -1057,16 +1062,11 @@ async function loadJadwal(){
       </tr>
     `;
 
-    const snapshot =
-    await getDocs(
-      collection(db,"jadwalbk")
-    );
+    const daftar = await listJadwalBk();
 
     let rows = "";
 
-    snapshot.forEach((doc)=>{
-
-      const data = doc.data();
+    daftar.forEach((data)=>{
 
       rows += `
         <tr>

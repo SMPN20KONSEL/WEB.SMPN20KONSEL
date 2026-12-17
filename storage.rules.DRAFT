@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// DRAFT — JANGAN DI-DEPLOY SEBELUM DISETUJUI.
+// Catatan: kode saat ini TIDAK mengunggah ke Firebase Storage (hanya getStorage());
+// foto disimpan sebagai berkas di repo (image/, Galeri/). Aturan ini mengunci
+// Storage supaya tidak bisa dipakai pihak luar bila nanti diaktifkan.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['ADMIN1@contoh.sch.id', 'ADMIN2@contoh.sch.id'];
+    }
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin()
+                   && request.resource.size < 5 * 1024 * 1024                // maks. 5 MB
+                   && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if isAdmin();
+    }
+  }
+}

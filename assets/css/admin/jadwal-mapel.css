@@ -1,0 +1,516 @@
+:root{
+  --sidebar-width:320px;
+}
+
+main.container{
+  margin-left:var(--sidebar-width);
+  width:calc(100% - var(--sidebar-width));
+  max-width:none;
+  padding:28px;
+}
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      font-family:var(--ds-font);
+
+      background:#f3f6fa;
+      color:#222;
+    }
+
+    button,
+    input,
+    select{
+      font-family:inherit;
+    }
+
+
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    header{
+      background:
+        linear-gradient(
+          135deg,
+          #075e54,
+          #0b806f
+        );
+
+      color:white;
+      padding:25px 0;
+    }
+
+    .header-inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+    }
+
+    .header-title h1{
+      font-size:27px;
+      margin-bottom:8px;
+    }
+
+    .header-title p{
+      opacity:.9;
+      font-size:14px;
+    }
+
+    .btn{
+      border:0;
+      border-radius:8px;
+      padding:10px 15px;
+      cursor:pointer;
+      font-weight:bold;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      transition:.2s;
+    }
+
+    .btn:hover{
+      transform:translateY(-1px);
+      opacity:.92;
+    }
+
+    .btn-primary{
+      background:#075e54;
+      color:white;
+    }
+
+    .btn-success{
+      background:#198754;
+      color:white;
+    }
+
+    .btn-warning{
+      background:#f0ad00;
+      color:white;
+    }
+
+    .btn-danger{
+      background:#dc3545;
+      color:white;
+    }
+
+    .btn-secondary{
+      background:#6c757d;
+      color:white;
+    }
+
+    .btn-light{
+      background:white;
+      color:#075e54;
+    }
+
+    /* =========================
+       STATUS
+    ========================= */
+
+    .status{
+      margin:20px 0;
+      padding:14px 18px;
+      background:white;
+      border-radius:10px;
+      box-shadow:
+        0 3px 12px
+        rgba(0,0,0,.07);
+
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .status-dot{
+      width:11px;
+      height:11px;
+      border-radius:50%;
+      background:#198754;
+    }
+
+    .status-dot.error{
+      background:#dc3545;
+    }
+
+    /* =========================
+       NAV TAB
+    ========================= */
+
+    .tabs{
+      background:white;
+      padding:8px;
+      border-radius:12px;
+      box-shadow:
+        0 3px 12px
+        rgba(0,0,0,.07);
+
+      display:flex;
+      gap:8px;
+      margin-bottom:20px;
+      overflow-x:auto;
+    }
+
+    .tab-btn{
+      border:0;
+      background:transparent;
+      padding:12px 20px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+      white-space:nowrap;
+      color:#555;
+    }
+
+    .tab-btn.active{
+      background:#075e54;
+      color:white;
+    }
+
+    /* =========================
+       PANEL
+    ========================= */
+
+    .panel{
+      display:none;
+    }
+
+    .panel.active{
+      display:block;
+    }
+
+    .card{
+      background:white;
+      border-radius:12px;
+      box-shadow:
+        0 3px 15px
+        rgba(0,0,0,.08);
+
+      margin-bottom:25px;
+      overflow:hidden;
+    }
+
+    .card-header{
+      padding:18px 20px;
+      border-bottom:1px solid #eee;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+    }
+
+    .card-header h2{
+      color:#075e54;
+      font-size:20px;
+    }
+
+    .card-header p{
+      color:#777;
+      font-size:13px;
+      margin-top:5px;
+    }
+
+    .card-body{
+      padding:20px;
+    }
+
+    /* =========================
+       TABLE
+    ========================= */
+
+    .table-wrapper{
+      overflow-x:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    th,
+    td{
+      border:1px solid #ddd;
+      padding:10px;
+      vertical-align:middle;
+    }
+
+    th{
+      background:#075e54;
+      color:white;
+      text-align:center;
+      font-size:14px;
+    }
+
+    td{
+      font-size:14px;
+    }
+
+    .text-center{
+      text-align:center;
+    }
+
+    .code{
+      display:inline-block;
+      background:#e9f5f3;
+      color:#075e54;
+      padding:5px 9px;
+      border-radius:6px;
+      font-weight:bold;
+      font-family:monospace;
+    }
+
+    .action-buttons{
+      display:flex;
+      justify-content:center;
+      gap:6px;
+      flex-wrap:wrap;
+    }
+
+    .action-buttons button{
+      border:0;
+      border-radius:6px;
+      padding:7px 10px;
+      color:white;
+      cursor:pointer;
+    }
+
+    .empty,
+    .loading{
+      text-align:center;
+      padding:35px !important;
+      color:#777;
+    }
+
+    /* =========================
+       JADWAL
+    ========================= */
+
+    .jadwal-table{
+      min-width:1250px;
+    }
+
+    .jadwal-table th{
+      white-space:nowrap;
+    }
+
+    .hari-cell{
+      background:#e8f5f2;
+      color:#075e54;
+      font-weight:bold;
+      text-align:center;
+    }
+
+    .jam-cell{
+      background:#fafafa;
+      font-weight:bold;
+      text-align:center;
+      white-space:nowrap;
+    }
+
+    .jadwal-box{
+      background:#f5f8fa;
+      border-radius:7px;
+      padding:8px;
+      text-align:center;
+      min-width:125px;
+    }
+
+    .jadwal-box b{
+      display:block;
+      color:#075e54;
+      margin-bottom:4px;
+      font-size:13px;
+    }
+
+    .jadwal-box small{
+      color:#555;
+      display:block;
+      font-size:11px;
+    }
+
+    .special-box{
+      background:#fff3cd;
+      color:#856404;
+      padding:9px;
+      border-radius:7px;
+      text-align:center;
+      font-weight:bold;
+    }
+
+    /* =========================
+       MODAL
+    ========================= */
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.6);
+      z-index:9999;
+
+      display:none;
+      padding:20px;
+      overflow-y:auto;
+    }
+
+    .modal.show{
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    .modal-content{
+      background:white;
+      width:100%;
+      max-width:1000px;
+      margin:25px auto;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:
+        0 10px 50px
+        rgba(0,0,0,.3);
+    }
+
+    .modal-header{
+      background:#075e54;
+      color:white;
+      padding:17px 20px;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .modal-header h3{
+      font-size:20px;
+    }
+
+    .close{
+      background:transparent;
+      border:0;
+      color:white;
+      font-size:27px;
+      cursor:pointer;
+    }
+
+    .modal-body{
+      padding:22px;
+    }
+
+    .modal-footer{
+      padding:17px 20px;
+      border-top:1px solid #eee;
+
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+    }
+
+    /* =========================
+       FORM
+    ========================= */
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:
+        repeat(2,1fr);
+
+      gap:15px;
+    }
+
+    .form-group{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+    }
+
+    .form-group.full{
+      grid-column:1/-1;
+    }
+
+    label{
+      font-weight:bold;
+      font-size:14px;
+    }
+
+    input,
+    select{
+      width:100%;
+      padding:11px 12px;
+      border:1px solid #ccc;
+      border-radius:7px;
+      background:white;
+      font-size:14px;
+    }
+
+    input:focus,
+    select:focus{
+      outline:none;
+      border-color:#075e54;
+      box-shadow:
+        0 0 0 2px
+        rgba(7,94,84,.1);
+    }
+
+    /* =========================
+       JADWAL FORM
+    ========================= */
+
+    .kelas-grid{
+      display:grid;
+      grid-template-columns:
+        repeat(2,1fr);
+
+      gap:15px;
+    }
+
+    .kelas-card{
+      border:1px solid #ddd;
+      background:#fafafa;
+      border-radius:10px;
+      padding:15px;
+    }
+
+    .kelas-card h4{
+      color:#075e54;
+      margin-bottom:12px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media(max-width:768px){
+
+      .header-inner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .form-grid,
+      .kelas-grid{
+        grid-template-columns:1fr;
+      }
+
+      .modal{
+        padding:8px;
+      }
+
+      .modal-content{
+        margin:8px auto;
+      }
+
+      .card-header{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+    }
+
+  

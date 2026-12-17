@@ -1,0 +1,349 @@
+@import url("../base/tokens.css");
+/* ================= ROOT ================= */
+:root{
+  --primary:var(--ds-blue-600);
+  --dark:var(--ds-navy-800);
+  --sidebar:var(--ds-navy-900);
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+}
+
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:var(--ds-font);
+}
+
+/* ================= BODY ================= */
+body{
+  background:var(--bg);
+  display:flex;
+  overflow-x:hidden;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  width:260px;
+  height:100vh;
+
+  background:var(--sidebar);
+
+  position:fixed;
+  left:0;
+  top:0;
+
+  padding:20px;
+
+  overflow-y:auto;
+
+  transition:.4s;
+
+  z-index:999;
+}
+
+/* ================= LOGO ================= */
+.logo{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.logo img{
+  width:80px;
+  margin-bottom:10px;
+}
+
+.logo h2{
+  color:white;
+  font-size:20px;
+  line-height:1.4;
+}
+
+/* ================= MENU TITLE ================= */
+.menu-title{
+  color:#9ca3af;
+
+  margin-bottom:15px;
+
+  font-size:13px;
+
+  text-transform:uppercase;
+
+  letter-spacing:1px;
+}
+
+/* ================= MENU ================= */
+.sidebar a,
+.dropbtn{
+  width:100%;
+
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  padding:14px 16px;
+
+  color:white;
+
+  text-decoration:none;
+
+  background:none;
+
+  border:none;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+  font-size:15px;
+}
+
+/* ================= HOVER ================= */
+.sidebar a:hover,
+.dropbtn:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+/* ================= ACTIVE ================= */
+.sidebar a.active{
+  background:var(--primary);
+}
+
+/* ================= DROPDOWN ================= */
+.dropdown{
+  margin-bottom:10px;
+}
+
+/* tombol dropdown */
+.dropbtn{
+  justify-content:space-between;
+}
+
+/* kiri menu */
+.menu-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* arrow */
+.arrow{
+  font-size:12px;
+  transition:.3s;
+}
+
+/* rotate arrow */
+.dropdown.active .arrow{
+  transform:rotate(180deg);
+}
+
+/* isi dropdown */
+.dropdown-content{
+  display:none;
+
+  padding-left:15px;
+
+  margin-top:6px;
+}
+
+/* aktif */
+.dropdown.active .dropdown-content{
+  display:block;
+}
+
+/* link dropdown */
+.dropdown-content a{
+  font-size:14px;
+
+  margin-top:5px;
+
+  background:rgba(255,255,255,0.03);
+}
+
+/* ================= SCROLLBAR ================= */
+.sidebar::-webkit-scrollbar{
+  width:6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.2);
+  border-radius:20px;
+}
+
+/* ================= TOGGLE BUTTON ================= */
+.menu-toggle{
+  position:fixed;
+
+  top:15px;
+  left:15px;
+
+  width:45px;
+  height:45px;
+
+  border:none;
+
+  border-radius:10px;
+
+  background:var(--primary);
+
+  color:white;
+
+  font-size:20px;
+
+  cursor:pointer;
+
+  z-index:1000;
+
+  display:none;
+}
+
+/* ================= TABLET ================= */
+@media(max-width:992px){
+
+  .sidebar{
+    width:230px;
+    padding:18px;
+  }
+
+  .logo img{
+    width:70px;
+  }
+
+  .logo h2{
+    font-size:18px;
+  }
+
+  .sidebar a,
+  .dropbtn{
+    font-size:14px;
+    padding:13px 14px;
+  }
+
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+
+  body{
+    flex-direction:column;
+  }
+
+  /* toggle muncul */
+  .menu-toggle{
+    display:block;
+  }
+
+  /* sidebar hidden */
+  .sidebar{
+    width:260px;
+    height:100vh;
+
+    position:fixed;
+
+    transform:translateX(-100%);
+  }
+
+  /* sidebar aktif */
+  .sidebar.active{
+    transform:translateX(0);
+  }
+
+  .logo{
+    margin-bottom:20px;
+  }
+
+  .logo img{
+    width:60px;
+  }
+
+  .logo h2{
+    font-size:16px;
+  }
+
+  .menu-title{
+    font-size:12px;
+  }
+
+  .sidebar a,
+  .dropbtn{
+    padding:12px 14px;
+    font-size:14px;
+    gap:10px;
+  }
+
+  .dropdown-content{
+    padding-left:10px;
+  }
+
+  .dropdown-content a{
+    font-size:13px;
+    padding:11px 12px;
+  }
+
+}
+
+/* ================= SMALL MOBILE ================= */
+@media(max-width:480px){
+
+  .sidebar{
+    width:240px;
+    padding:12px;
+  }
+
+  .logo img{
+    width:52px;
+  }
+
+  .logo h2{
+    font-size:14px;
+  }
+
+  .sidebar a,
+  .dropbtn{
+    font-size:13px;
+    padding:11px 12px;
+  }
+
+  .dropdown-content a{
+    font-size:12px;
+  }
+
+}
+
+
+/* ===== Responsif admin (terpusat) =====
+   Konten tidak lagi terdorong margin sidebar saat sidebar menjadi off-canvas */
+@media(max-width:768px){
+  body .main{ margin-left:0!important; width:100%!important; max-width:100%; min-width:0; }
+  body .main table{ display:block; overflow-x:auto; max-width:100%; }
+  body .main img{ max-width:100%; height:auto; }
+}
+
+@media(max-width:768px){
+  /* tombol menu tidak menimpa judul header */
+  body .main .topbar, body .main .header, body .main > header{ padding-left:68px!important; }
+  body .main > .content:first-child, body .main > .card:first-child{ margin-top:64px; }
+}
+
+@media(max-width:768px){
+  body main.container{ margin-left:0!important; width:100%!important; padding:76px 14px 20px!important; }
+  body .form-grid{ grid-template-columns:1fr!important; }
+}
+
+@media(max-width:768px){
+  body table{ display:block; overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+  body .login-box{ width:min(360px,calc(100% - 24px))!important; }
+}
+
+@media(max-width:480px){
+  body .admin-box{ min-width:0; gap:8px; }
+  body .admin-box span{ max-width:96px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  body .topbar{ gap:8px; padding-left:68px!important; padding-right:12px!important; }
+}
+
+@media(max-width:480px){ body .topbar{ flex-wrap:wrap; } }

@@ -1,36 +1,17 @@
 <html lang="id">
 <head>
+<style id="auth-pending">html:not(.auth-ok) body{visibility:hidden}</style>
 <meta charset="UTF-8">
 <title>Edit Sambutan</title>
 <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="../assets/css/admin.css">
-<style>
-body{
-  font-family:var(--ds-font);
-  padding:20px;
-}
-
-textarea{
-  width:100%;
-  height:200px;
-  padding:10px;
-}
-
-button{
-  margin-top:20px;
-  padding:12px 20px;
-}
-</style>
-<style>
-body{
-  display:none;
-}
-</style>
+  <link rel="stylesheet" href="../assets/css/admin/admin.css">
+<link rel="stylesheet" href="../assets/css/admin/sambutan.css">
+<link rel="stylesheet" href="../assets/css/admin/sambutan-2.css">
 
 <script type="module"
-src="../assets/js/auth-guard.js">
+src="../assets/js/core/auth-guard.js">
 </script>
-<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/base/fonts.css">
 </head>
 <body>
 v<div id="sidebar"></div>
@@ -41,39 +22,7 @@ v<div id="sidebar"></div>
 
 <button onclick="simpan()">Simpan</button>
 
-<script type="module">
-
-import { db } from "../assets/js/firebase.js";
-
-import {
-  doc,
-  setDoc,
-  getDoc
-} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
-
-async function load(){
-
-  const snap = await getDoc(doc(db,"website","sambutan"));
-
-  if(snap.exists()){
-    document.getElementById("isi").value = snap.data().isi;
-  }
-}
-
-window.simpan = async function(){
-
-  const isi = document.getElementById("isi").value;
-
-  await setDoc(doc(db,"website","sambutan"),{
-    isi
-  });
-
-  alert("Sambutan berhasil disimpan");
-}
-
-load();
-
-</script>
- <script type="module" src="../assets/js/sidebar.js"></script>
+<script type="module" src="../assets/js/admin/sambutan.js"></script>
+ <script type="module" src="../assets/js/admin/sidebar.js"></script>
 </body>
 </html>
